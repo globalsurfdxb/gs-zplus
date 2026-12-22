@@ -1,0 +1,97 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { cn } from "@/lib/utils";
+import Tagline from "../../common/Tagline";
+import SectionTitle from "../../common/SectionTitle";
+import type { CapitalCard, CapitalData } from "../types";
+
+const ease = "duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]";
+
+function Card({ card, active, onActivate }: { card: CapitalCard; active: boolean; onActivate: () => void }) {
+  return (
+    <div
+      onMouseEnter={onActivate}
+      onClick={onActivate}
+      className="flex aspect-[408/504] min-h-0 select-none flex-col overflow-hidden"
+    >
+      <div className={cn("relative shrink-0 overflow-hidden rounded-[5px] transition-[height]", ease, active ? "h-[41%]" : "h-[62.5%]")}>
+        <Image src={card.image} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 45vw, 85vw" className="object-cover object-top" />
+        <div aria-hidden className="absolute inset-0 bg-linear-180/srgb from-black/0 from-50% to-black/50 to-100%" />
+      </div>
+
+      <div className={cn("flex min-h-0 flex-1 flex-col overflow-hidden rounded-[5px] border p-30 transition-colors", ease, active ? "border-transparent bg-primary text-white" : "border-secondary/2 bg-cream-background text-secondary")}>
+        <span
+          className={cn(
+            "flex size-[clamp(40px,40px+(100vw-390px)*10/1530,50px)] shrink-0 items-center justify-center rounded-[4px] border transition-colors",
+            ease,
+            active ? "border-white/10 bg-white/20" : "border-primary/10 bg-primary/5",
+          )}
+        >
+          <Image
+            src={card.icon}
+            alt=""
+            width={32}
+            height={32}
+            aria-hidden
+            className={cn("size-[clamp(24px,24px+(100vw-390px)*8/1530,32px)]", active && "brightness-0 invert")}
+          />
+        </span>
+
+        <h3 className={cn("text-subtitle-2 transition-[margin]", ease, active ? "mt-[clamp(18px,18px+(100vw-390px)*7/1530,25px)]" : "mt-20")}>{card.title}</h3>
+
+        <div className={cn("grid transition-[grid-template-rows,opacity]", ease, active ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100")}>
+          <div className="overflow-hidden">
+            <p className="pt-[10px] text-14 leading-[1.2] text-[#5C5C5C]">{card.subtitle}</p>
+          </div>
+        </div>
+        <div className={cn("grid transition-[grid-template-rows,opacity]", ease, active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+          <div className="overflow-hidden">
+            <p className="pt-[10px] text-18 leading-[1.6] text-white/70">
+              {card.subtitle} {card.description}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Capital({ data }: { data: CapitalData }) {
+  const [active, setActive] = useState(1);
+
+  return (
+    <section className="section-spacing overflow-hidden">
+      <div className="container">
+        <Tagline text={data.tagline} />
+        <SectionTitle title={data.title} className="mt-60 text-secondary" />
+
+        <Swiper
+          className="mt-50 !overflow-visible"
+          spaceBetween={16}
+          slidesPerView={1.2}
+          breakpoints={{
+            640: { slidesPerView: 1.8 },
+            768: { slidesPerView: 2.2, spaceBetween: 20 },
+            1024: { slidesPerView: 3.2, spaceBetween: 24 },
+            1280: { slidesPerView: 4, spaceBetween: 30 },
+          }}
+        >
+          {data.cards.map((card, i) => (
+            <SwiperSlide
+              key={card.title}
+              className={cn(
+                "w-[calc((100%-16px)/1.2)] sm:w-[calc((100%-16px)/1.8)] md:w-[calc((100%-40px)/2.2)] lg:w-[calc((100%-72px)/3.2)] xl:w-[calc((100%-90px)/4)]",
+                i % 2 === 1 && "pt-[clamp(18px,18px+(100vw-390px)*19/1530,37px)]",
+              )}
+            >
+              <Card card={card} active={active === i} onActivate={() => setActive(i)} />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
+    </section>
+  );
+}

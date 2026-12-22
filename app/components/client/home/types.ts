@@ -56,3 +56,18 @@ export type InnovationData = {
   description: string;
   image: string;
 };
+
+export type CapitalCard = {
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  icon: string;
+};
+
+export type CapitalData = {
+  tagline: string;
+  /** text or CMS HTML */
+  title: string;
+  cards: CapitalCard[];
+};

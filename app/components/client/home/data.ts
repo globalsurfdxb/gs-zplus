@@ -1,4 +1,4 @@
-import type { AboutData, CommitmentData, HeroData, InnovationData, SectorsData } from "./types";
+import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, SectorsData } from "./types";
 
 export const heroData: HeroData = {
   tagline: "Holding and Investment Company",
@@ -95,4 +95,40 @@ export const innovationData: InnovationData = {
   description:
     "<p>Agentic AI can power intelligent buildings and more responsive hospitality. Healthtech can inform new<br /> approaches to wellness-led environments. Deeptech can introduce the robotics, materials, and energy<br /> systems that make those environments possible.</p><p>We look for opportunities within each sector and at the intersections where new categories can emerge.</p>",
   image: "/assets/images/home/innovation/bg.jpg",
+};
+
+// TODO: placeholder descriptions for cards 1, 3 and 4
+export const capitalData: CapitalData = {
+  tagline: "Capital for Growth",
+  title: "Capital for every defining chapter.",
+  cards: [
+    {
+      title: "Venture Capital",
+      subtitle: "Back the breakthrough.",
+      description: "Partnering with founders at the earliest stages to turn bold ideas into category-defining companies.",
+      image: "/assets/images/home/capital/cards/1.jpg",
+      icon: "/assets/images/home/capital/icons/1.svg",
+    },
+    {
+      title: "Growth Investments",
+      subtitle: "Scale the potential.",
+      description: "Supporting businesses as they expand their teams, capabilities, markets, and reach.",
+      image: "/assets/images/home/capital/cards/2.jpg",
+      icon: "/assets/images/home/capital/icons/2.svg",
+    },
+    {
+      title: "Private Equity",
+      subtitle: "Transform the established.",
+      description: "Investing in proven businesses and working alongside management to unlock their next stage of growth.",
+      image: "/assets/images/home/capital/cards/3.jpg",
+      icon: "/assets/images/home/capital/icons/3.svg",
+    },
+    {
+      title: "Venture Building",
+      subtitle: "Create what is missing.",
+      description: "Building new companies from the ground up where we see a gap in the market and the conviction to fill it.",
+      image: "/assets/images/home/capital/cards/4.jpg",
+      icon: "/assets/images/home/capital/icons/4.svg",
+    },
+  ],
 };
