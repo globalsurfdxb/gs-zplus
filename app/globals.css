@@ -26,6 +26,7 @@
   --spacing-135: var(--space-135);
   --spacing-130: var(--space-130);
   --spacing-120: var(--space-120);
+  --spacing-110: var(--space-110);
   --spacing-100: var(--space-100);
   --spacing-90: var(--space-90);
   --spacing-80: var(--space-80);
@@ -76,6 +77,9 @@
 
   /* fluid: 120px at 1900px → 45px at 410px (linear) */
   --space-120: clamp(45px, 45px + (100vw - 410px) * 75 / 1490, 120px);
+
+  /* fluid: 110px at 1900px → 55px at 410px (linear) */
+  --space-110: clamp(55px, 55px + (100vw - 410px) * 55 / 1490, 110px);
 
   /* fluid: 100px → 60px */
   --space-100: clamp(60px, 100px - (1900px - 100vw) / 21, 100px);
