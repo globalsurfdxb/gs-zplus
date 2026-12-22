@@ -76,7 +76,7 @@ export default function Capital({ data }: { data: CapitalData }) {
             640: { slidesPerView: 1.8 },
             768: { slidesPerView: 2.2, spaceBetween: 20 },
             1024: { slidesPerView: 3.2, spaceBetween: 24 },
-            1280: { slidesPerView: 4, spaceBetween: 30 },
+            1280: { slidesPerView: 4, spaceBetween: 29 },
           }}
         >
           {data.cards.map((card, i) => (
