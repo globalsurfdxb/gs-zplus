@@ -1,4 +1,4 @@
-import type { AboutData, CommitmentData, HeroData } from "./types";
+import type { AboutData, CommitmentData, HeroData, SectorsData } from "./types";
 
 export const heroData: HeroData = {
   tagline: "Holding and Investment Company",
@@ -38,4 +38,52 @@ export const commitmentData: CommitmentData = {
     mp4: "/assets/videos/home/commitment/commitment.mp4",
     mobileMp4: "/assets/videos/home/commitment/commitment-mobile.mp4",
   },
+};
+
+// TODO: Hospitality, Healthtech, Agentic AI and Futuristic Deeptech copy is placeholder until client copy arrives
+export const sectorsData: SectorsData = {
+  tagline: "Our Sectors",
+  title: "Five sectors.<br /> One connected vision.",
+  sectors: [
+    {
+      name: "Real Estate",
+      image: "/assets/images/home/sectors/1.jpg",
+      subtitle: "Investing in the future of spaces.",
+      description:
+        "We invest in residential and commercial real estate with the potential to redefine how people experience their surroundings. Our focus extends from development opportunities to AI-native buildings and technology-enabled assets that bring together intelligent operations, thoughtful design, and wellbeing. We see spaces becoming active participants in everyday life anticipating needs, adapting to routines, and supporting better living and working.",
+      interests: ["AI-native residences", "Commercial developments", "Smart buildings", "Wellness-led communities", "Property technology"],
+    },
+    {
+      name: "Hospitality",
+      image: "/assets/images/home/sectors/2.jpg",
+      subtitle: "Reimagining how people stay and gather.",
+      description:
+        "We invest in hospitality concepts that set new standards for how guests live, work, and connect while away. From hotels and branded residences to experience-led destinations, we back operators that pair distinctive design with intelligent service. We see hospitality becoming more personal, more seamless, and more meaningful for every guest.",
+      interests: ["Hotels and resorts", "Branded residences", "Guest experience technology", "Food and beverage concepts", "Wellness destinations"],
+    },
+    {
+      name: "Healthtech",
+      image: "/assets/images/home/sectors/3.jpg",
+      subtitle: "Advancing care through technology.",
+      description:
+        "We invest in companies making healthcare more accessible, preventive, and personal. Our focus spans digital health platforms, diagnostics, and data-driven care models that help clinicians and patients make better decisions. We see technology shifting healthcare from treating illness to sustaining long-term wellbeing.",
+      interests: ["Digital health platforms", "Preventive care", "Diagnostics", "Longevity and wellness", "Health data and AI"],
+    },
+    {
+      name: "Agentic AI",
+      image: "/assets/images/home/sectors/4.jpg",
+      subtitle: "Building intelligence that acts.",
+      description:
+        "We invest in AI systems that move beyond answering questions to completing work. Our focus is on autonomous agents and the infrastructure behind them, applied to real operational problems across industries. We see agentic AI becoming a core layer of how businesses run, decide, and scale.",
+      interests: ["Autonomous agents", "Enterprise automation", "AI infrastructure", "Decision intelligence", "Vertical AI applications"],
+    },
+    {
+      name: "Futuristic Deeptech",
+      image: "/assets/images/home/sectors/5.jpg",
+      subtitle: "Backing breakthroughs before they are obvious.",
+      description:
+        "We invest in foundational technologies with the potential to reshape entire industries. From advanced computing to robotics and new materials, we partner with founders working at the edge of science and engineering. We see today's research becoming tomorrow's infrastructure.",
+      interests: ["Advanced computing", "Robotics", "New materials", "Energy technology", "Spatial computing"],
+    },
+  ],
 };

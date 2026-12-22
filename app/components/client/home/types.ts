@@ -31,3 +31,18 @@ export type CommitmentData = {
   poster: string;
   video: VideoSources;
 };
+
+export type Sector = {
+  name: string;
+  image: string;
+  subtitle: string;
+  description: string;
+  interests: string[];
+};
+
+export type SectorsData = {
+  tagline: string;
+  /** text or CMS HTML */
+  title: string;
+  sectors: Sector[];
+};
