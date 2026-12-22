@@ -1,26 +1,254 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+  --breakpoint-3xl: 1601px;
 }
 
 @theme inline {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-border-color: var(--border-color);
+  --color-text-color: var(--text-color);
+  --color-cream-background: var(--cream-background);
+
+  --spacing-200: var(--space-200);
+  --spacing-180: var(--space-180);
+  --spacing-160: var(--space-160);
+  --spacing-140: var(--space-140);
+  --spacing-135: var(--space-135);
+  --spacing-130: var(--space-130);
+  --spacing-120: var(--space-120);
+  --spacing-100: var(--space-100);
+  --spacing-90: var(--space-90);
+  --spacing-80: var(--space-80);
+  --spacing-70: var(--space-70);
+  --spacing-60: var(--space-60);
+  --spacing-50: var(--space-50);
+  --spacing-40: var(--space-40);
+  --spacing-30: var(--space-30);
+  --spacing-20: var(--space-20);
+
+  --text-100: var(--text-100);
+  --text-56: var(--text-56);
+  --text-34: var(--text-34);
+  --text-32: var(--text-32);
+  --text-24: var(--text-24);
+  --text-20: var(--text-20);
+  --text-18: var(--text-18);
+  --text-16: var(--text-16);
+  --text-14: var(--text-14);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---------- Variables ---------- */
+:root {
+  --background: #ffffff;
+  --primary: #0088FF;
+  --secondary: #1C252C;
+  --border-color: #E5E5E5;
+  --text-color: #4B4B4B;
+  --cream-background: #F6F6F6;
+
+  /* fluid: 200px → 100px */
+  --space-200: clamp(100px, 200px - (1900px - 100vw) / 10, 200px);
+
+  /* fluid: 180px → 90px */
+  --space-180: clamp(90px, 180px - (1900px - 100vw) / 11, 180px);
+
+  /* fluid: 160px at 1900px → 80px at 410px (linear) */
+  --space-160: clamp(80px, 80px + (100vw - 410px) * 80 / 1490, 160px);
+
+  /* fluid: 140px at 1900px → 47px at 410px (linear) */
+  --space-140: clamp(47px, 47px + (100vw - 410px) * 93 / 1490, 140px);
+
+  /* fluid: 135px → 72px */
+  --space-135: clamp(72px, 135px - (1900px - 100vw) / 15, 135px);
+
+  /* fluid: 130px at 1900px → 47px at 410px (linear) */
+  --space-130: clamp(47px, 47px + (100vw - 410px) * 83 / 1490, 130px);
+
+  /* fluid: 120px at 1900px → 45px at 410px (linear) */
+  --space-120: clamp(45px, 45px + (100vw - 410px) * 75 / 1490, 120px);
+
+  /* fluid: 100px → 60px */
+  --space-100: clamp(60px, 100px - (1900px - 100vw) / 21, 100px);
+
+  /* fluid: 90px → 50px */
+  --space-90: clamp(50px, 90px - (1900px - 100vw) / 23, 90px);
+
+  /* fluid: 80px → 40px */
+  --space-80: clamp(40px, 80px - (1900px - 100vw) / 26, 80px);
+
+  /* fluid: 70px → 40px */
+  --space-70: clamp(40px, 70px - (1900px - 100vw) / 30, 70px);
+
+  /* fluid: 60px at 1900px → 36px at 410px (linear) */
+  --space-60: clamp(36px, 36px + (100vw - 410px) * 24 / 1490, 60px);
+
+  /* fluid: 50px at 1900px → 30px at 410px (linear) */
+  --space-50: clamp(30px, 30px + (100vw - 410px) * 20 / 1490, 50px);
+
+  /* fluid: 40px at 1900px → 24px at 410px (linear) */
+  --space-40: clamp(24px, 24px + (100vw - 410px) * 16 / 1490, 40px);
+
+  /* fluid: 30px → 20px */
+  --space-30: clamp(20px, 20px + (100vw - 420px) * 10 / 1480, 30px);
+
+  /* fluid: 20px → 14px */
+  --space-20: clamp(14px, 14px + (100vw - 420px) * 6 / 1480, 20px);
+
+  /* ---------- Text clamps ---------- */
+  /* every size is linear: max at 1920px → min at 390px */
+  /* 100px → 40px */
+  --text-100: clamp(40px, 40px + (100vw - 390px) * 60 / 1530, 100px);
+
+  /* 56px → 30px */
+  --text-56: clamp(30px, 30px + (100vw - 390px) * 26 / 1530, 56px);
+
+  /* 34px → 24px */
+  --text-34: clamp(24px, 24px + (100vw - 390px) * 10 / 1530, 34px);
+
+  /* 32px → 22px */
+  --text-32: clamp(22px, 22px + (100vw - 390px) * 10 / 1530, 32px);
+
+  /* 24px → 18px */
+  --text-24: clamp(18px, 18px + (100vw - 390px) * 6 / 1530, 24px);
+
+  /* 20px → 16px */
+  --text-20: clamp(16px, 16px + (100vw - 390px) * 4 / 1530, 20px);
+
+  /* 18px → 15px */
+  --text-18: clamp(15px, 15px + (100vw - 390px) * 3 / 1530, 18px);
+
+  /* 16px → 14px */
+  --text-16: clamp(14px, 14px + (100vw - 390px) * 2 / 1530, 16px);
+
+  /* 14px → 12px */
+  --text-14: clamp(12px, 12px + (100vw - 390px) * 2 / 1530, 14px);
+}
+
+/* scrollbar hide */
+::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* input autofill bg-remove */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  box-shadow: 0 0 0 1000px transparent inset !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-color);
+  font-family: var(--font-sans);
+}
+
+/* images and videos can't be dragged or selected; clicks pass through to their links */
+@layer base {
+  img,
+  video {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+/* ---------- Container ---------- */
+/* from 1024px up: 25px gutters each side, ending at 1850px for 1900px+ */
+.container {
+  @apply mx-auto w-full px-[16px] xl:px-[15px];
+}
+
+@media (min-width: 640px) {
+  .container { max-width: 600px; }
+}
+
+@media (min-width: 720px) {
+  .container { max-width: 680px; }
+}
+
+@media (min-width: 768px) {
+  .container { max-width: 740px; }
+}
+
+@media (min-width: 820px) {
+  .container { max-width: 800px; }
+}
+
+@media (min-width: 860px) {
+  .container { max-width: 840px; }
+}
+
+@media (min-width: 920px) {
+  .container { max-width: 890px; }
+}
+
+@media (min-width: 960px) {
+  .container { max-width: 900px; }
+}
+
+@media (min-width: 1024px) {
+  .container { max-width: calc(100% - 100px); }
+}
+
+@media (min-width: 1900px) {
+  .container { max-width: 1750px; }
+}
+
+/* ---------- Typography utilities ---------- */
+@utility hero-title {
+  @apply text-100 leading-[1.1] tracking-[-0.06em];
+}
+
+@utility section-title {
+  @apply text-56 leading-[1.25] tracking-[-0.06em];
+}
+
+@utility text-subtitle {
+  @apply text-34 leading-[1.35294118] tracking-[-0.06em];
+}
+
+@utility text-subtitle-2 {
+  @apply text-24 leading-[1.33333333] tracking-[-0.06em];
+}
+
+@utility text-description {
+  @apply text-18 leading-[1.66666667] font-medium;
+}
+
+/* ---------- Section spacing ---------- */
+/* shared section padding — change the spacing here to update every section */
+@utility section-spacing {
+  @apply py-140;
+}
+
+@utility section-top-spacing {
+  @apply pt-140;
+}
+
+@utility section-bottom-spacing {
+  @apply pb-140;
+}
+
+/* for enabling vertical trim */
+.text-trim {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
 }
