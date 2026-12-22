@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original, uncompressed media (kept out of public/ so it is never deployed)
+/source-assets
