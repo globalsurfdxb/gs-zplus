@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Swiper base styles in the base layer, so Tailwind utilities on slides can override them */
+@import "swiper/css" layer(base);
 
 @theme {
   --breakpoint-*: initial;
