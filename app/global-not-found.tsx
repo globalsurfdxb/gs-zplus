@@ -4,7 +4,7 @@ import "./globals.css";
 import LenisProvider from "./components/client/layout/LenisProvider";
 import NotFoundContent from "./components/client/common/NotFoundContent";
 
-// 404 for unmatched URLs (root layout is inside a route group)
+// 404 for URLs outside the (user) group
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],

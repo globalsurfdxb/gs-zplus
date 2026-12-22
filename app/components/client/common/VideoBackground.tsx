@@ -4,11 +4,10 @@ import BackgroundVideo, { type VideoSources } from "./BackgroundVideo";
 type Props = {
   poster: string;
   video: VideoSources;
-  /** above the fold (hero): poster preloads as LCP and the video loads straight away */
+  /** above the fold: preload poster and video */
   priority?: boolean;
 };
 
-// poster paints first; the video fades in over it once playing
 export default function VideoBackground({ poster, video, priority = false }: Props) {
   return (
     <>

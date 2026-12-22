@@ -15,7 +15,6 @@ export default function Innovation({ data }: { data: InnovationData }) {
         <Tagline text={data.tagline} variant="white" />
         <SectionTitle title={data.title} className="mt-60" />
         <p className="text-subtitle mt-30">{data.subtitle}</p>
-        {/* CMS editor HTML */}
         <div
           className="text-description mt-20 max-w-[960px] space-y-30 text-white/70"
           dangerouslySetInnerHTML={{ __html: data.description }}

@@ -4,13 +4,12 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   text: string;
-  /** primary: blue plus, dark text on light backgrounds; white: on dark backgrounds / media */
+  /** white: for dark backgrounds */
   variant?: "primary" | "white";
   as?: ElementType;
   className?: string;
 };
 
-// "+ LABEL" eyebrow shown above titles
 export default function Tagline({ text, variant = "primary", as: Tag = "p", className }: Props) {
   return (
     <Tag
@@ -26,7 +25,6 @@ export default function Tagline({ text, variant = "primary", as: Tag = "p", clas
         width={23}
         height={23}
         aria-hidden
-        // Figma: 20px arms, 2.32px stroke, round caps → 22.32px box at 1920px; 16px on phones
         className={cn(
           "size-[clamp(16px,16px+(100vw-390px)*6.32/1530,22.32px)] shrink-0",
           variant === "white" && "brightness-0 invert",

@@ -40,7 +40,7 @@ export const commitmentData: CommitmentData = {
   },
 };
 
-// TODO: Hospitality, Healthtech, Agentic AI and Futuristic Deeptech copy is placeholder until client copy arrives
+// TODO: placeholder copy for sectors 2–5
 export const sectorsData: SectorsData = {
   tagline: "Our Sectors",
   title: "Five sectors.<br /> One connected vision.",

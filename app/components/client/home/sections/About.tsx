@@ -14,7 +14,6 @@ export default function About({ data }: { data: AboutData }) {
         </div>
 
         <div className="flex flex-col items-start lg:w-1/2 3xl:w-fit min-[1900px]:min-w-[700px] lg:mt-[clamp(8px,8px+(100vw-390px)*6/1530,14px)]">
-          {/* CMS editor HTML */}
           <div
             className="text-description max-w-[55ch] text-[#5C5C5C]"
             dangerouslySetInnerHTML={{ __html: data.description }}

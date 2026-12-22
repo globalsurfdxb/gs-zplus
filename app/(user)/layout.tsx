@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: "Z-Plus",
   description:
     "Zplus is a holding and investment company backing visionary founders and businesses across real estate, hospitality, healthtech, agentic AI, and deeptech.",
-  // not for search engines yet (also enforced by robots.txt and the X-Robots-Tag header in next.config.ts)
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 

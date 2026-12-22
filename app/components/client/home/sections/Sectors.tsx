@@ -16,7 +16,6 @@ export default function Sectors({ data }: { data: SectorsData }) {
     <section className="section-spacing">
       <div className="container">
         <div className="flex flex-col lg:h-[clamp(640px,47.76vw,917px)] lg:flex-row">
-          {/* left: intro + sector tabs */}
           <div className="relative flex flex-col overflow-hidden rounded-[10px] bg-linear-[225.9deg] from-primary from-0% to-[#003563] to-100% pl-80 pr-40 pt-140 text-white lg:w-[40.7%] lg:max-w-[699px] lg:shrink-0">
             <Tagline text={data.tagline} variant="white" />
             <SectionTitle title={data.title} className="mt-60" />
@@ -38,7 +37,7 @@ export default function Sectors({ data }: { data: SectorsData }) {
                     active === i ? "text-white" : "text-white/50 hover:text-white",
                   )}
                 >
-                  {/* an invisible medium-weight copy reserves the active width, so the columns don't shift when the weight changes */}
+                  {/* hidden medium copy keeps the width fixed */}
                   <span className="grid">
                     <span className={cn("col-start-1 row-start-1", active === i && "font-medium")}>{sector.name}</span>
                     <span aria-hidden className="invisible col-start-1 row-start-1 font-medium">
@@ -57,7 +56,6 @@ export default function Sectors({ data }: { data: SectorsData }) {
               ))}
             </div>
 
-            {/* decorative brand mark: pinned to the panel's bottom-left from lg, below the content on smaller screens */}
             <Image
               src="/assets/icons/z.svg"
               alt=""
@@ -68,7 +66,6 @@ export default function Sectors({ data }: { data: SectorsData }) {
             />
           </div>
 
-          {/* right: sector image + details */}
           <div className="relative grid min-h-[600px] flex-1 items-end overflow-hidden rounded-[10px] bg-secondary text-white">
             {data.sectors.map((sector, i) => (
               <Image
@@ -82,7 +79,7 @@ export default function Sectors({ data }: { data: SectorsData }) {
             ))}
             <div aria-hidden className="absolute inset-0 bg-linear-[197.13deg] from-black/20 from-[33.12%] to-black to-[78.23%]" />
 
-            {/* panels share one grid cell so the height never jumps between sectors */}
+            {/* stacked so the height stays fixed */}
             <div className="relative z-10 grid px-60 pb-110 pt-120">
               {data.sectors.map((sector, i) => (
                 <div

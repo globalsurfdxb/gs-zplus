@@ -16,7 +16,6 @@ export default function Commitment({ data }: { data: CommitmentData }) {
           <SectionTitle title={data.title} />
           <div className="flex flex-col gap-20 lg:w-1/2 3xl:w-[42%] lg:mt-[clamp(8px,8px+(100vw-390px)*5/1530,13px)]">
             <p className="text-subtitle" dangerouslySetInnerHTML={{ __html: data.subtitle }} />
-            {/* CMS editor HTML */}
             <div
               className="text-description text-white/70"
               dangerouslySetInnerHTML={{ __html: data.description }}
