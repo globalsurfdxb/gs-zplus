@@ -9,6 +9,7 @@ export const heroData: HeroData = {
     av1: "/assets/videos/home/hero/hero-av1.mp4",
     mp4: "/assets/videos/home/hero/hero.mp4",
     mobileMp4: "/assets/videos/home/hero/hero-mobile.mp4",
+    mobileAv1: "/assets/videos/home/hero/hero-av1-mobile.mp4",
   },
 };
 
