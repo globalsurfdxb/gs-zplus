@@ -46,3 +46,13 @@ export type SectorsData = {
   title: string;
   sectors: Sector[];
 };
+
+export type InnovationData = {
+  tagline: string;
+  /** text or CMS HTML */
+  title: string;
+  subtitle: string;
+  /** CMS editor HTML: <p>, <br>, etc. */
+  description: string;
+  image: string;
+};

@@ -1,4 +1,4 @@
-import type { AboutData, CommitmentData, HeroData, SectorsData } from "./types";
+import type { AboutData, CommitmentData, HeroData, InnovationData, SectorsData } from "./types";
 
 export const heroData: HeroData = {
   tagline: "Holding and Investment Company",
@@ -86,4 +86,13 @@ export const sectorsData: SectorsData = {
       interests: ["Advanced computing", "Robotics", "New materials", "Energy technology", "Spatial computing"],
     },
   ],
+};
+
+export const innovationData: InnovationData = {
+  tagline: "Innovation Across Sectors",
+  title: "Connected opportunities. Greater possibilities.",
+  subtitle: "Our sectors reinforce one another.",
+  description:
+    "<p>Agentic AI can power intelligent buildings and more responsive hospitality. Healthtech can inform new<br /> approaches to wellness-led environments. Deeptech can introduce the robotics, materials, and energy<br /> systems that make those environments possible.</p><p>We look for opportunities within each sector and at the intersections where new categories can emerge.</p>",
+  image: "/assets/images/home/innovation/bg.jpg",
 };
