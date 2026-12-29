@@ -62,7 +62,15 @@ function Row({ item, active, onActivate, onHover, onLeave }: { item: NewsItem; a
             <span aria-hidden>|</span>
             <span>{item.category}</span>
           </p>
-          <h3 className={cn("text-32 leading-[1.3125] tracking-[-0.06em] text-secondary transition-[margin]", ease, active ? "mt-[15px] lg:mt-50" : "mt-[15px] lg:mt-[30px]")}>
+          {/* 1024+: wraps at its open-row width in both states (row − padding − open image − gaps − button), so it never re-wraps mid-animation */}
+          <h3
+            className={cn(
+              "text-32 leading-[1.3125] tracking-[-0.06em] text-secondary transition-[margin]",
+              "lg:max-w-[min(655px,calc(100cqw-clamp(30px,30px+(100vw-1024px)*85.67/876,115.67px)-min(28.49vw,547px)-310px))]",
+              ease,
+              active ? "mt-[15px] lg:mt-50" : "mt-[15px] lg:mt-[30px]",
+            )}
+          >
             {item.title}
           </h3>
           {item.description && (
@@ -120,7 +128,7 @@ export default function News({ data }: { data: NewsData }) {
                 data-rv-item
                 style={{ "--i": i } as CSSProperties}
                 className={cn(
-                  "border-t transition-colors",
+                  "@container border-t transition-colors",
                   ease,
                   // no divider on top of the list, or (1024+) next to the expanded row
                   i === 0 || active === i || active === i - 1 ? "border-transparent" : "border-[#4C555C1A]",
