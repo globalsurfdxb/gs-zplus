@@ -6,6 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
+import intro from "../home/sections/Intro.module.css";
+import { press } from "../animations/press";
 import PrimaryButton from "../common/PrimaryButton";
 import { headerData as data } from "./headerData";
 import { footerData } from "./footerData";
@@ -76,13 +78,14 @@ export default function Header() {
       {/* sticky keeps the bar in the page flow above the hero; it slides up out of view while scrolling down */}
       <header
         className={cn(
+          intro.header,
           "sticky top-0 z-50 bg-white will-change-transform transition-[translate,box-shadow] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]",
           scrolled && "shadow-[0_4px_20px_rgba(0,0,0,0.06)]",
           hidden && !menuOpen && "-translate-y-full shadow-none",
         )}
       >
         <div className="container relative flex h-(--header-h) items-center justify-between gap-20">
-          <Link href="/" onClick={closeMenu} aria-label="ZPlus Equity home" className="shrink-0">
+          <Link href="/" onClick={closeMenu} aria-label="ZPlus Equity home" className={cn(intro.drop, "shrink-0")}>
             <Image
               src="/assets/logos/header-logo.svg"
               alt="ZPlus Equity"
@@ -96,10 +99,10 @@ export default function Header() {
           {/* between logo and button below 3xl; exact centre of the bar from 3xl up */}
           <nav aria-label="Main" className="hidden xl:block 3xl:absolute 3xl:inset-x-0 3xl:mx-auto 3xl:w-fit">
             <ul className="flex items-center gap-[clamp(12px,12px+(100vw-1280px)*18/160,30px)]">
-              {data.nav.map((item) => {
-                const current = pathname === item.link;
+              {data.nav.map((item, i) => {
+                const current = pathname === item.path;
                 return (
-                  <li key={item.label}>
+                  <li key={item.label} className={intro.drop} style={{ "--i": i + 1 } as CSSProperties}>
                     <Link
                       href={item.link}
                       aria-current={current ? "page" : undefined}
@@ -116,7 +119,7 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-[10px]">
+          <div className={cn(intro.drop, "flex items-center gap-[10px] [--i:8]")}>
             <PrimaryButton label={data.cta.label} link={data.cta.link} variant="solid" className="hidden xl:inline-flex" />
 
             <button
@@ -126,7 +129,8 @@ export default function Header() {
               aria-controls="mobile-nav"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               data-open={menuOpen}
-              className="group/burger relative flex size-[38px] cursor-pointer items-center justify-center transition-[scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-90 xl:hidden"
+              {...press}
+              className="group/burger relative flex size-[38px] cursor-pointer items-center justify-center xl:hidden"
             >
               {/* opening: lines meet in the middle, then turn into an X; closing runs the other way */}
               {[-1, 1].map((dir) => (
@@ -174,7 +178,7 @@ export default function Header() {
                       href={item.link}
                       onClick={closeMenu}
                       tabIndex={menuOpen ? 0 : -1}
-                      aria-current={pathname === item.link ? "page" : undefined}
+                      aria-current={pathname === item.path ? "page" : undefined}
                       className="group/item flex items-center justify-between gap-20 py-[clamp(12px,2.6vw,18px)]"
                     >
                       {/* label rises out of its own line */}
@@ -186,7 +190,7 @@ export default function Header() {
                         <span
                           className={cn(
                             "block translate-y-full text-[clamp(17px,4.4vw,24px)] font-medium leading-[1.15] tracking-[-0.03em] transition-[translate,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/item:text-primary group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:duration-700 group-data-[open=true]/menu:delay-[calc(200ms+var(--i)*45ms),0ms]",
-                            pathname === item.link ? "text-primary" : "text-secondary",
+                            pathname === item.path ? "text-primary" : "text-secondary",
                           )}
                         >
                           {item.label}
