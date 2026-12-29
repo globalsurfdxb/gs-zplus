@@ -67,6 +67,9 @@
   --text-color: #4B4B4B;
   --cream-background: #F6F6F6;
 
+  /* header bar: 134px at 1920 → 70px at 390 */
+  --header-h: clamp(70px, 70px + (100vw - 390px) * 64 / 1530, 134px);
+
   /* fluid: 200px → 100px */
   --space-200: clamp(100px, 200px - (1900px - 100vw) / 10, 200px);
 
