@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { cn } from "@/lib/utils";
@@ -65,8 +65,19 @@ function Card({ card, index, active, onActivate }: { card: CapitalCard; index: n
   );
 }
 
+const PHONE = "(max-width: 767px)";
+const isPhone = () => window.matchMedia(PHONE).matches;
+function onPhoneChange(callback: () => void) {
+  const query = window.matchMedia(PHONE);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
 export default function Capital({ data }: { data: CapitalData }) {
-  const [active, setActive] = useState(1);
+  // until a card is picked: the 2nd is open, or the 1st below 768, where only the first card is fully in view
+  const phone = useSyncExternalStore(onPhoneChange, isPhone, () => false);
+  const [picked, setActive] = useState<number | null>(null);
+  const active = picked ?? (phone ? 0 : 1);
 
   return (
     <section className="section-spacing overflow-hidden">
