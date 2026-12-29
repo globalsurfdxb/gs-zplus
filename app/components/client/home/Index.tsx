@@ -6,7 +6,8 @@ import Innovation from "./sections/Innovation";
 import Capital from "./sections/Capital";
 import Sustainable from "./sections/Sustainable";
 import Companies from "./sections/Companies";
-import { aboutData, capitalData, commitmentData, heroData, innovationData, sectorsData, sustainableData, companiesData } from "./data";
+import News from "./sections/News";
+import { aboutData, capitalData, commitmentData, heroData, innovationData, sectorsData, sustainableData, companiesData, newsData } from "./data";
 
 const Index = () => {
   return (
@@ -19,6 +20,7 @@ const Index = () => {
       <Capital data={capitalData} />
       <Sustainable data={sustainableData} />
       <Companies data={companiesData} />
+      <News data={newsData} />
     </>
   );
 };
