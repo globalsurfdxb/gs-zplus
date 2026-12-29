@@ -24,7 +24,8 @@ export default function SliderButton({ direction, onClick, disabled, className }
       className={cn(
         "flex size-[clamp(44px,44px+(100vw-390px)*16/1510,60px)] shrink-0 cursor-pointer items-center justify-center rounded-full border border-primary text-primary",
         "transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
-        "disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary",
+        // end of the slider: grey outline and arrow, no hover
+        "disabled:cursor-default disabled:border-secondary/15 disabled:text-secondary/25 disabled:hover:bg-transparent disabled:hover:text-secondary/25",
         ease,
         className,
       )}
