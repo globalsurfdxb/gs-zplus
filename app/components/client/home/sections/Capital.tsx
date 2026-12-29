@@ -3,9 +3,11 @@
 import { useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
 import { cn } from "@/lib/utils";
 import Tagline from "../../common/Tagline";
 import SectionTitle from "../../common/SectionTitle";
+import SliderButton from "../../common/SliderButton";
 import type { CapitalCard, CapitalData } from "../types";
 
 const ease = "duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]";
@@ -79,14 +81,32 @@ export default function Capital({ data }: { data: CapitalData }) {
   const [picked, setActive] = useState<number | null>(null);
   const active = picked ?? (phone ? 0 : 1);
 
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  const updateEdges = (s: SwiperType) => setEdges({ start: s.isBeginning, end: s.isEnd });
+
   return (
     <section className="section-spacing overflow-hidden">
       <div className="container">
         <Tagline text={data.tagline} />
-        <SectionTitle title={data.title} className="mt-40 text-secondary lg:mt-60" />
+        {/* arrows under the title on phones, beside it from 768; all four cards fit from 1280, so none there */}
+        <div className="mt-40 flex flex-col items-start gap-x-30 gap-y-20 md:flex-row md:items-end md:justify-between lg:mt-60">
+          <SectionTitle title={data.title} className="text-secondary" />
+          <div data-rv="up" className="flex gap-[10px] [--d:2] xl:hidden">
+            <SliderButton direction="prev" onClick={() => swiper?.slidePrev()} disabled={edges.start} />
+            <SliderButton direction="next" onClick={() => swiper?.slideNext()} disabled={edges.end} />
+          </div>
+        </div>
 
         <div data-rv-group className="mt-50">
           <Swiper
+            onSwiper={(s) => {
+              setSwiper(s);
+              updateEdges(s);
+            }}
+            onSlideChange={updateEdges}
+            onResize={updateEdges}
+            onBreakpoint={updateEdges}
             className="!overflow-visible"
             spaceBetween={12}
             slidesPerView={1.2}
