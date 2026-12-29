@@ -115,7 +115,7 @@ export default function News({ data }: { data: NewsData }) {
         <div className="section-top-spacing relative">
           <span aria-hidden data-rv="line" className="absolute inset-x-0 top-0 h-px bg-black/20" />
           <Tagline text={data.tagline} />
-          <div className="mt-40 flex flex-wrap items-center justify-between gap-30 lg:mt-60">
+          <div className="mt-40 flex flex-wrap items-center justify-between gap-x-30 gap-y-20 lg:mt-60">
             <SectionTitle title={data.title} className="text-secondary" />
             <div data-rv="up" className="[--d:2]">
               <PrimaryButton label={data.button.label} link={data.button.link} />
