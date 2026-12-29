@@ -132,8 +132,8 @@ export default function News({ data }: { data: NewsData }) {
                   "@container border-t transition-colors",
                   ease,
                   // no divider on top of the list, or (1024+) next to the expanded row
-                  i === 0 || active === i || active === i - 1 ? "border-transparent" : "border-[#4C555C1A]",
-                  i > 0 && "max-lg:border-[#4C555C1A]",
+                  i === 0 || active === i || active === i - 1 ? "border-transparent" : "border-[#4C555C33]",
+                  i > 0 && "max-lg:border-[#4C555C33]",
                 )}
               >
                 <Row item={item} active={active === i} onActivate={() => setActive(i)} onHover={() => hover(i)} onLeave={leave} />
