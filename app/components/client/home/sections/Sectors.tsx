@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import s from "./Sectors.module.css";
 import Tagline from "../../common/Tagline";
 import SectionTitle from "../../common/SectionTitle";
 import type { SectorsData } from "../types";
 
-const fade = "transition-opacity duration-700 ease-[cubic-bezier(0.45,0,0.55,1)]";
-
 export default function Sectors({ data }: { data: SectorsData }) {
-  const [active, setActive] = useState(0);
+  // prev: the photo being pushed out while the new one comes in
+  const [[active, prev], setPair] = useState<[number, number]>([0, -1]);
+  const setActive = (i: number) => setPair(([a, p]) => (i === a ? [a, p] : [i, a]));
   const tabsRef = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const count = data.sectors.length;
@@ -31,7 +32,7 @@ export default function Sectors({ data }: { data: SectorsData }) {
     const dy = e.changedTouches[0].clientY - touch.current.y;
     touch.current = null;
     if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
-    setActive((i) => (i + (dx < 0 ? 1 : -1) + count) % count);
+    setActive((active + (dx < 0 ? 1 : -1) + count) % count);
   };
 
   return (
@@ -124,7 +125,8 @@ export default function Sectors({ data }: { data: SectorsData }) {
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 60vw, 100vw"
-                    className={cn("object-cover", fade, active === i ? "opacity-100" : "opacity-0")}
+                    data-state={active === i ? "active" : prev === i ? "prev" : undefined}
+                    className={cn(s.img, "object-cover")}
                   />
                 ))}
               </div>
@@ -139,16 +141,24 @@ export default function Sectors({ data }: { data: SectorsData }) {
                     id={`sector-panel-${i}`}
                     aria-labelledby={`sector-tab-${i}`}
                     inert={active !== i}
-                    className={cn("col-start-1 row-start-1 self-end", fade, active === i ? "opacity-100" : "opacity-0")}
+                    data-active={active === i}
+                    className={cn(s.panel, "col-start-1 row-start-1 self-end")}
                   >
-                    <h3 className="section-title">{sector.name}</h3>
-                    <p className="text-subtitle-2 mt-40">{sector.subtitle}</p>
-                    <p className="text-description mt-[15px] text-white/70">{sector.description}</p>
-                    <div className="mt-20 border-t border-white/20 pt-20">
+                    <h3 className={cn(s.item, "section-title [--s:0]")}>{sector.name}</h3>
+                    <p className={cn(s.item, "text-subtitle-2 mt-40 [--s:1]")}>{sector.subtitle}</p>
+                    <p className={cn(s.item, "text-description mt-[15px] text-white/70 [--s:2]")}>{sector.description}</p>
+                    <div className={cn(s.item, "mt-20 border-t border-white/20 pt-20 [--s:3]")}>
                       <p className="text-subtitle-2">Investment interests</p>
                       <ul className="mt-[15px] flex flex-wrap gap-[6px] sm:gap-[8px] xl:gap-[10px]">
-                        {sector.interests.map((interest) => (
-                          <li key={interest} className="rounded-full border border-white/20 bg-white/5 px-[10px] py-[4px] text-[13px] leading-[1.5] sm:px-[12px] sm:py-[5px] sm:text-14 font-medium text-white/70 xl:px-[15px] xl:py-2 xl:text-18 xl:leading-[1.55555556]">
+                        {sector.interests.map((interest, j) => (
+                          <li
+                            key={interest}
+                            style={{ "--c": j } as CSSProperties}
+                            className={cn(
+                              s.chip,
+                              "rounded-full border border-white/20 bg-white/5 px-[10px] py-[4px] text-[13px] leading-[1.5] font-medium text-white/70 sm:px-[12px] sm:py-[5px] sm:text-14 xl:px-[15px] xl:py-2 xl:text-18 xl:leading-[1.55555556]",
+                            )}
+                          >
                             {interest}
                           </li>
                         ))}
