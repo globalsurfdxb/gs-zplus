@@ -68,88 +68,40 @@
   --text-color: #4B4B4B;
   --cream-background: #F6F6F6;
 
+  /* gap between sections: 48px at 390 → 140px from 1280 (laptops) up */
+  --section-space: clamp(48px, 48px + (100vw - 390px) * 92 / 890, 140px);
   /* header bar: 134px at 1920 → 70px at 390 */
   --header-h: clamp(70px, 70px + (100vw - 390px) * 64 / 1530, 134px);
 
-  /* fluid: 200px → 100px */
+  /* fluid spacing: full size at 1900px → mobile size */
   --space-200: clamp(100px, 200px - (1900px - 100vw) / 10, 200px);
-
-  /* fluid: 180px → 90px */
   --space-180: clamp(90px, 180px - (1900px - 100vw) / 11, 180px);
-
-  /* fluid: 160px at 1900px → 80px at 410px (linear) */
   --space-160: clamp(80px, 80px + (100vw - 410px) * 80 / 1490, 160px);
-
-  /* fluid: 140px at 1900px → 47px at 410px (linear) */
   --space-140: clamp(47px, 47px + (100vw - 410px) * 93 / 1490, 140px);
-
-  /* fluid: 135px → 72px */
   --space-135: clamp(72px, 135px - (1900px - 100vw) / 15, 135px);
-
-  /* fluid: 130px at 1900px → 47px at 410px (linear) */
   --space-130: clamp(47px, 47px + (100vw - 410px) * 83 / 1490, 130px);
-
-  /* fluid: 120px at 1900px → 45px at 410px (linear) */
   --space-120: clamp(45px, 45px + (100vw - 410px) * 75 / 1490, 120px);
-
-  /* fluid: 110px at 1900px → 55px at 410px (linear) */
   --space-110: clamp(55px, 55px + (100vw - 410px) * 55 / 1490, 110px);
-
-  /* fluid: 100px → 60px */
   --space-100: clamp(60px, 100px - (1900px - 100vw) / 21, 100px);
-
-  /* fluid: 90px → 50px */
   --space-90: clamp(50px, 90px - (1900px - 100vw) / 23, 90px);
-
-  /* fluid: 80px → 40px */
   --space-80: clamp(40px, 80px - (1900px - 100vw) / 26, 80px);
-
-  /* fluid: 70px → 40px */
   --space-70: clamp(40px, 70px - (1900px - 100vw) / 30, 70px);
-
-  /* fluid: 60px at 1900px → 36px at 410px (linear) */
   --space-60: clamp(36px, 36px + (100vw - 410px) * 24 / 1490, 60px);
-
-  /* fluid: 50px at 1900px → 30px at 410px (linear) */
   --space-50: clamp(30px, 30px + (100vw - 410px) * 20 / 1490, 50px);
-
-  /* fluid: 40px at 1900px → 24px at 410px (linear) */
   --space-40: clamp(24px, 24px + (100vw - 410px) * 16 / 1490, 40px);
-
-  /* fluid: 30px → 20px */
   --space-30: clamp(20px, 20px + (100vw - 420px) * 10 / 1480, 30px);
-
-  /* fluid: 20px → 14px */
   --space-20: clamp(14px, 14px + (100vw - 420px) * 6 / 1480, 20px);
 
-  /* ---------- Text clamps ---------- */
-  /* every size is linear: max at 1920px → min at 390px */
-  /* 100px → 40px */
-  --text-100: clamp(40px, 40px + (100vw - 390px) * 60 / 1530, 100px);
-
-  /* 56px → 30px */
-  --text-56: clamp(30px, 30px + (100vw - 390px) * 26 / 1530, 56px);
-
-  /* 34px → 24px */
-  --text-34: clamp(24px, 24px + (100vw - 390px) * 10 / 1530, 34px);
-
-  /* 32px → 22px */
-  --text-32: clamp(22px, 22px + (100vw - 390px) * 10 / 1530, 32px);
-
-  /* 24px → 18px */
-  --text-24: clamp(18px, 18px + (100vw - 390px) * 6 / 1530, 24px);
-
-  /* 20px → 16px */
-  --text-20: clamp(16px, 16px + (100vw - 390px) * 4 / 1530, 20px);
-
-  /* 18px → 15px */
-  --text-18: clamp(15px, 15px + (100vw - 390px) * 3 / 1530, 18px);
-
-  /* 16px → 14px */
-  --text-16: clamp(14px, 14px + (100vw - 390px) * 2 / 1530, 16px);
-
-  /* 14px → 12px */
-  --text-14: clamp(12px, 12px + (100vw - 390px) * 2 / 1530, 14px);
+  /* text: Gulf Cryo scale, mobile size at 410/420px → full size at 1900px */
+  --text-100: clamp(36px, 36px + (100vw - 410px) * 64 / 1490, 100px);
+  --text-56: clamp(24px, 24px + (100vw - 410px) * 32 / 1490, 56px);
+  --text-34: clamp(20px, 20px + (100vw - 420px) * 14 / 1480, 34px);
+  --text-32: clamp(20px, 20px + (100vw - 420px) * 12 / 1480, 32px);
+  --text-24: clamp(16px, 24px - (1900px - 100vw) / 115, 24px);
+  --text-20: clamp(14px, 14px + (100vw - 420px) * 6 / 1480, 20px);
+  --text-18: clamp(12px, 12px + (100vw - 420px) * 6 / 1480, 18px);
+  --text-16: clamp(14px, 14px + (100vw - 420px) * 2 / 1480, 16px);
+  --text-14: clamp(12px, 12px + (100vw - 420px) * 2 / 1480, 14px);
 }
 
 /* scrollbar hide */
@@ -178,7 +130,7 @@ body {
   font-family: var(--font-sans);
 }
 
-/* images and videos can't be dragged or selected; clicks pass through to their links */
+/* media can't be dragged or selected; clicks pass through to links */
 @layer base {
   img,
   video {
@@ -189,7 +141,6 @@ body {
 }
 
 /* ---------- Container ---------- */
-/* from 1024px up: 25px gutters each side, ending at 1850px for 1900px+ */
 .container {
   @apply mx-auto w-full px-[16px] xl:px-[15px];
 }
@@ -252,21 +203,14 @@ body {
 }
 
 /* ---------- Section spacing ---------- */
-/* shared section padding — change the spacing here to update every section */
 @utility section-spacing {
-  @apply py-140;
+  @apply py-(--section-space);
 }
 
 @utility section-top-spacing {
-  @apply pt-140;
+  @apply pt-(--section-space);
 }
 
 @utility section-bottom-spacing {
-  @apply pb-140;
-}
-
-/* for enabling vertical trim */
-.text-trim {
-  text-box-trim: trim-both;
-  text-box-edge: cap alphabetic;
+  @apply pb-(--section-space);
 }
