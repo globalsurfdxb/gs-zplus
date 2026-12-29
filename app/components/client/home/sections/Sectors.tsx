@@ -116,7 +116,7 @@ export default function Sectors({ data }: { data: SectorsData }) {
               onTouchEnd={onTouchEnd}
               className="relative mt-30 grid items-end overflow-hidden bg-secondary text-white xl:m-0 xl:min-h-[600px] xl:flex-1 xl:rounded-[10px]"
             >
-              <div data-rv="media" className="absolute inset-0">
+              <div data-rv="media" className="absolute inset-0 isolate">
                 {data.sectors.map((sector, i) => (
                   <Image
                     key={sector.image}
