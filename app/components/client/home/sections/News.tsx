@@ -9,8 +9,8 @@ import PrimaryButton from "../../common/PrimaryButton";
 import type { NewsData, NewsItem } from "../types";
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-// one soft, long ease for every part of the row, so it opens as a single motion
-const ease = "duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]";
+// one long ease-in-out for every part of the row: the closing and opening rows trade height in step
+const ease = "duration-900 ease-[cubic-bezier(0.76,0,0.24,1)]";
 
 /** 2026-09-12 → 12 SEP 2026 */
 function formatDate(iso: string) {
@@ -80,7 +80,8 @@ function Row({ item, active, onActivate, onHover, onLeave }: { item: NewsItem; a
                   className={cn(
                     "text-description max-w-[655px] pt-20 text-[#7F858A] transition-[translate,opacity]",
                     ease,
-                    active ? "translate-y-0 opacity-100 delay-150" : "translate-y-3 opacity-0",
+                    // rises in once the row is opening; fades out quickly as it closes
+                    active ? "translate-y-0 opacity-100 delay-250" : "translate-y-3 opacity-0 duration-300",
                   )}
                 >
                   {item.description}
