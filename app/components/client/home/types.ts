@@ -83,3 +83,18 @@ export type SustainableData = {
   /** each pillar swaps in its own background image while active */
   pillars: { icon: string; label: string; image: string }[];
 };
+
+export type Company = {
+  name: string;
+  category: string;
+  image: string;
+  logo: string;
+  link: string;
+};
+
+export type CompaniesData = {
+  tagline: string;
+  /** text or CMS HTML */
+  title: string;
+  companies: Company[];
+};

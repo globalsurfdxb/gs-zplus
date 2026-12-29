@@ -1,4 +1,4 @@
-import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, SectorsData, SustainableData } from "./types";
+import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, SectorsData, SustainableData, CompaniesData } from "./types";
 
 export const heroData: HeroData = {
   tagline: "Holding and Investment Company",
@@ -149,6 +149,35 @@ export const sustainableData: SustainableData = {
       icon: "/assets/images/home/sustainable/icons/2.svg",
       label: "We invest with conviction",
       image: "/assets/images/home/sustainable/sustainable-bg-2.jpg",
+    },
+  ],
+};
+
+// TODO: confirm company page links
+export const companiesData: CompaniesData = {
+  tagline: "Our Companies",
+  title: "The Businesses we Own.",
+  companies: [
+    {
+      name: "Adroit Technology Co. L.L.C.",
+      category: "Technology",
+      image: "/assets/images/home/companies/1.jpg",
+      logo: "/assets/images/home/companies/logos/1.png",
+      link: "/companies/adroit-technology",
+    },
+    {
+      name: "Reinvent AI Technology L.L.C.",
+      category: "Technology",
+      image: "/assets/images/home/companies/2.jpg",
+      logo: "/assets/images/home/companies/logos/2.png",
+      link: "/companies/reinvent-ai-technology",
+    },
+    {
+      name: "Spacira Real Estate L.L.C",
+      category: "Real Estate",
+      image: "/assets/images/home/companies/3.jpg",
+      logo: "/assets/images/home/companies/logos/3.png",
+      link: "/companies/spacira-real-estate",
     },
   ],
 };
