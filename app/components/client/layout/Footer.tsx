@@ -8,6 +8,7 @@ import { useLenis } from "lenis/react";
 import { cn } from "@/lib/utils";
 import { footerData as data } from "./footerData";
 import { press } from "../animations/press";
+import { liquidFill } from "../animations/liquid";
 
 const ease = "duration-300 ease-[cubic-bezier(0.65,0,0.35,1)]";
 
@@ -40,7 +41,7 @@ export default function Footer() {
                   {...(social.link !== "#" && { target: "_blank", rel: "noopener noreferrer" })}
                   aria-label={social.label}
                   {...press}
-                  className={cn("flex size-[clamp(36px,36px+(100vw-390px)*4/1530,40px)] items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-primary", ease)}
+                  className={cn(liquidFill, "flex size-[clamp(36px,36px+(100vw-390px)*4/1530,40px)] items-center justify-center rounded-full bg-white/10 before:bg-primary")}
                 >
                   <Image src={social.icon} alt="" width={20} height={20} aria-hidden className="size-[clamp(16px,16px+(100vw-390px)*4/1530,20px)]" />
                 </a>
@@ -101,7 +102,8 @@ export default function Footer() {
               {...press}
               aria-label="Back to top"
               className={cn(
-                "flex h-[44px] w-[58.67px] shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-white/50 transition-colors hover:border-primary hover:bg-primary lg:self-auto",
+                liquidFill,
+                "flex h-[44px] w-[58.67px] shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-white/50 transition-colors before:bg-primary hover:border-primary lg:self-auto",
                 ease,
               )}
             >
