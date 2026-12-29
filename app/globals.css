@@ -124,6 +124,11 @@ input:-webkit-autofill:active {
   transition: background-color 5000s ease-in-out 0s;
 }
 
+/* scroll held while the home intro plays (lib/intro.ts) */
+html[data-intro="play"] {
+  overflow: hidden;
+}
+
 body {
   background: var(--background);
   color: var(--text-color);
