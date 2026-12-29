@@ -132,6 +132,12 @@ export default function Sectors({ data }: { data: SectorsData }) {
               </div>
               <div aria-hidden className="absolute inset-0 bg-linear-[197.13deg] from-black/45 from-[0%] to-black to-[60%] xl:from-black/20 xl:from-[33.12%] xl:to-[78.23%]" />
 
+              {/* below 1280: a thin blue light line separates the panel from the dark section after it */}
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 z-10 h-px bg-linear-90 from-primary/0 via-primary to-primary/0 shadow-[0_0_12px_1px_rgb(0_136_255/0.55)] xl:hidden"
+              />
+
               {/* stacked so the height stays fixed; below 1280 the text sits on the page grid */}
               <div className="container relative z-10 grid pt-60 pb-(--section-space) xl:max-w-none! xl:px-60! xl:pt-120 xl:pb-110">
                 {data.sectors.map((sector, i) => (
