@@ -17,14 +17,18 @@ function Card({ card, index, active, onActivate }: { card: CapitalCard; index: n
       onClick={onActivate}
       data-rv-item="card"
       style={{ "--i": index } as CSSProperties}
-      className="flex aspect-[408/504] min-h-0 select-none flex-col overflow-hidden"
+      // the body sizes to its text and the image takes what's left; taller where cards are narrow (1024–1600) so the text fits
+      className="@container-[size] flex aspect-[408/504] select-none flex-col lg:aspect-[408/630] 2xl:aspect-[408/560] 3xl:aspect-[408/504]"
     >
-      <div className={cn("relative shrink-0 overflow-hidden rounded-[5px] transition-[height]", ease, active ? "h-[41%]" : "h-[62.5%]")}>
-        <Image src={card.image} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 45vw, 85vw" className="object-cover object-top" />
+      <div className="relative min-h-[110px] flex-1 overflow-hidden rounded-[5px]">
+        {/* fixed-height photo: the box crops it as the card opens, so it never rescales mid-animation */}
+        <div className="absolute inset-x-0 top-0 h-[max(100%,65cqh)]">
+          <Image src={card.image} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 45vw, 85vw" className="object-cover object-top" />
+        </div>
         <div aria-hidden className="absolute inset-0 bg-linear-180/srgb from-black/0 from-50% to-black/50 to-100%" />
       </div>
 
-      <div className={cn("flex min-h-0 flex-1 flex-col overflow-hidden rounded-[5px] border p-30 transition-colors", ease, active ? "border-transparent bg-primary text-white" : "border-secondary/2 bg-cream-background text-secondary")}>
+      <div className={cn("flex shrink-0 flex-col rounded-[5px] border p-30 transition-colors", ease, active ? "border-transparent bg-primary text-white" : "border-secondary/2 bg-cream-background text-secondary")}>
         <span
           className={cn(
             "flex size-[clamp(40px,40px+(100vw-390px)*10/1530,50px)] shrink-0 items-center justify-center rounded-[4px] border transition-colors",
