@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Image from "next/image";
 import Tagline from "../../common/Tagline";
 import SectionTitle from "../../common/SectionTitle";
@@ -20,19 +20,19 @@ function Check() {
 export default function Partner({ data }: { data: PartnerData }) {
   return (
     <section className="relative overflow-hidden bg-black py-130 text-white">
-      <Image src={data.image} alt="" fill sizes="100vw" className="object-cover" />
+      <Image src={data.image} alt="" fill sizes="100vw" data-rv="media" className="object-cover" />
       <div aria-hidden className="absolute inset-0 bg-black/70" />
       <div aria-hidden className="absolute inset-0 bg-linear-180 from-primary/0 to-primary/20" />
 
       <div className="container relative z-10 flex flex-col items-center text-center">
         <Tagline text={data.tagline} variant="white" />
-        <SectionTitle title={data.title} className="mt-50" />
+        <SectionTitle title={data.title} className="mt-40 lg:mt-50" />
 
-        <ul className={`mt-30 flex w-full max-w-[1458px] flex-col items-center gap-20 py-30 lg:gap-[15px] lg:min-h-[89px] min-[1900px]:max-h-[89px] lg:flex-row lg:justify-center lg:py-[20px] ${strip}`}>
+        <ul data-rv="wipe" data-rv-group className={`mt-30 flex w-full max-w-[1458px] flex-col items-center gap-20 py-30 lg:gap-[15px] lg:min-h-[89px] min-[1900px]:max-h-[89px] lg:flex-row lg:justify-center lg:py-[20px] ${strip}`}>
           {data.points.map((point, i) => (
             <Fragment key={point}>
               {i > 0 && <li aria-hidden className="hidden h-[34px] w-px bg-white/10 lg:block" />}
-              <li className="flex items-center gap-[10px] text-18 leading-[1.55555556] font-medium text-white/90">
+              <li data-rv-item style={{ "--i": i + 2 } as CSSProperties} className="flex items-center gap-[10px] text-18 leading-[1.55555556] font-medium text-white/90">
                 <Check />
                 <span>{point}</span>
               </li>
@@ -40,8 +40,10 @@ export default function Partner({ data }: { data: PartnerData }) {
           ))}
         </ul>
 
-        <p className="text-description mt-20 text-white/70" dangerouslySetInnerHTML={{ __html: data.description }} />
-        <PrimaryButton label={data.button.label} link={data.button.link} variant="secondary" className="mt-[26px]" />
+        <p data-rv="up" className="text-description mt-20 text-white/70 [--d:2] max-2xl:[&_br]:hidden" dangerouslySetInnerHTML={{ __html: data.description }} />
+        <div data-rv="up" className="mt-[26px] [--d:3]">
+          <PrimaryButton label={data.button.label} link={data.button.link} variant="secondary" />
+        </div>
       </div>
     </section>
   );
