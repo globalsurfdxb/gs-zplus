@@ -5,8 +5,9 @@ import VideoBackground from "../../common/VideoBackground";
 import type { HeroData } from "../types";
 
 export default function Hero({ data }: { data: HeroData }) {
+  // fills the screen below the header
   return (
-    <section className="relative h-svh min-h-[560px] overflow-hidden bg-secondary text-white">
+    <section className="relative h-[calc(100svh-var(--header-h))] min-h-[560px] overflow-hidden bg-secondary text-white">
       <VideoBackground poster={data.poster} video={data.video} priority />
       {/* overlay: later layers paint on top */}
       <div aria-hidden className="absolute inset-0 bg-linear-180/srgb from-black/80 from-0% to-black/32 to-[80.54%]" />
