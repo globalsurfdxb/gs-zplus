@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { cn } from "@/lib/utils";
@@ -10,11 +10,13 @@ import type { CapitalCard, CapitalData } from "../types";
 
 const ease = "duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]";
 
-function Card({ card, active, onActivate }: { card: CapitalCard; active: boolean; onActivate: () => void }) {
+function Card({ card, index, active, onActivate }: { card: CapitalCard; index: number; active: boolean; onActivate: () => void }) {
   return (
     <div
       onMouseEnter={onActivate}
       onClick={onActivate}
+      data-rv-item="card"
+      style={{ "--i": index } as CSSProperties}
       className="flex aspect-[408/504] min-h-0 select-none flex-col overflow-hidden"
     >
       <div className={cn("relative shrink-0 overflow-hidden rounded-[5px] transition-[height]", ease, active ? "h-[41%]" : "h-[62.5%]")}>
@@ -66,31 +68,33 @@ export default function Capital({ data }: { data: CapitalData }) {
     <section className="section-spacing overflow-hidden">
       <div className="container">
         <Tagline text={data.tagline} />
-        <SectionTitle title={data.title} className="mt-60 text-secondary" />
+        <SectionTitle title={data.title} className="mt-40 text-secondary lg:mt-60" />
 
-        <Swiper
-          className="mt-50 !overflow-visible"
-          spaceBetween={16}
-          slidesPerView={1.2}
-          breakpoints={{
-            640: { slidesPerView: 1.8 },
-            768: { slidesPerView: 2.2, spaceBetween: 20 },
-            1024: { slidesPerView: 3.2, spaceBetween: 24 },
-            1280: { slidesPerView: 4, spaceBetween: 29 },
-          }}
-        >
-          {data.cards.map((card, i) => (
-            <SwiperSlide
-              key={card.title}
-              className={cn(
-                "w-[calc((100%-16px)/1.2)] sm:w-[calc((100%-16px)/1.8)] md:w-[calc((100%-40px)/2.2)] lg:w-[calc((100%-72px)/3.2)] xl:w-[calc((100%-90px)/4)]",
-                i % 2 === 1 && "pt-[clamp(18px,18px+(100vw-390px)*19/1530,37px)]",
-              )}
-            >
-              <Card card={card} active={active === i} onActivate={() => setActive(i)} />
-            </SwiperSlide>
-          ))}
-        </Swiper>
+        <div data-rv-group className="mt-50">
+          <Swiper
+            className="!overflow-visible"
+            spaceBetween={16}
+            slidesPerView={1.2}
+            breakpoints={{
+              640: { slidesPerView: 1.8 },
+              768: { slidesPerView: 2.2, spaceBetween: 20 },
+              1024: { slidesPerView: 3.2, spaceBetween: 24 },
+              1280: { slidesPerView: 4, spaceBetween: 29 },
+            }}
+          >
+            {data.cards.map((card, i) => (
+              <SwiperSlide
+                key={card.title}
+                className={cn(
+                  "w-[calc((100%-16px)/1.2)] sm:w-[calc((100%-16px)/1.8)] md:w-[calc((100%-40px)/2.2)] lg:w-[calc((100%-72px)/3.2)] xl:w-[calc((100%-90px)/4)]",
+                  i % 2 === 1 && "pt-[clamp(18px,18px+(100vw-390px)*19/1530,37px)]",
+                )}
+              >
+                <Card card={card} index={i} active={active === i} onActivate={() => setActive(i)} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
       </div>
     </section>
   );
