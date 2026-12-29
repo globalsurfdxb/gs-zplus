@@ -224,7 +224,7 @@ body {
 }
 
 @utility section-title {
-  @apply text-56 leading-[1.25] tracking-[-0.06em];
+  @apply text-56 leading-[1.25] tracking-[-0.06em] min-[1900px]:leading-[70px];
 }
 
 @utility text-subtitle {
