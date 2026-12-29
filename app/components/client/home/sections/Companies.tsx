@@ -76,7 +76,7 @@ export default function Companies({ data }: { data: CompaniesData }) {
           >
             {data.companies.map((company, i) => (
               <SwiperSlide
-                key={company.name}
+                key={`${company.name}-${i}`}
                 className={cn(
                   "w-[calc((100%-3.2px)/1.2)] sm:w-[calc((100%-12.8px)/1.8)] md:w-[calc((100%-28.8px)/2.2)] lg:w-[calc((100%-60px)/2.5)] xl:w-[calc((100%-80px)/3)]",
                   // every second card sits lower, offsetting both its top and bottom

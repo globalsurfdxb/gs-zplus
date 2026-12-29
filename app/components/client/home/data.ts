@@ -178,6 +178,21 @@ export const companiesData: CompaniesData = {
       logo: "/assets/images/home/companies/logos/3.png",
       link: "#",
     },
+    // TODO: placeholders (copies of 1 and 2) until the next companies are confirmed
+    {
+      name: "Adroit Technology Co. L.L.C.",
+      category: "Technology",
+      image: "/assets/images/home/companies/1.jpg",
+      logo: "/assets/images/home/companies/logos/1.png",
+      link: "#",
+    },
+    {
+      name: "Reinvent AI Technology L.L.C.",
+      category: "Technology",
+      image: "/assets/images/home/companies/2.jpg",
+      logo: "/assets/images/home/companies/logos/2.png",
+      link: "#",
+    },
   ],
 };
 
