@@ -10,7 +10,7 @@ import type { NewsData, NewsItem } from "../types";
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 // one long ease-in-out for every part of the row: the closing and opening rows trade height in step
-const ease = "duration-900 ease-[cubic-bezier(0.76,0,0.24,1)]";
+const ease = "duration-800 ease-[cubic-bezier(0.76,0,0.24,1)]";
 
 /** 2026-09-12 → 12 SEP 2026 */
 function formatDate(iso: string) {
