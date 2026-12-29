@@ -11,7 +11,7 @@ type Props = {
 export default function VideoBackground({ poster, video, priority = false }: Props) {
   return (
     <>
-      <Image src={poster} alt="" fill priority={priority} quality={80} sizes="100vw" className="object-cover" />
+      <Image src={poster} alt="" fill preload={priority} fetchPriority={priority ? "high" : undefined} sizes="100vw" className="object-cover" />
       <BackgroundVideo video={video} priority={priority} />
     </>
   );
