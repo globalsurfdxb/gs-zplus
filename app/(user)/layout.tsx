@@ -11,10 +11,19 @@ const montserrat = Montserrat({
   weight: ["400", "500", "600"],
 });
 
+// TODO: set NEXT_PUBLIC_SITE_URL to the live domain
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://zplusequity.com";
+const description =
+  "Zplus is a holding and investment company backing visionary founders and businesses across real estate, hospitality, healthtech, agentic AI, and deeptech.";
+
 export const metadata: Metadata = {
-  title: "Z-Plus",
-  description:
-    "Zplus is a holding and investment company backing visionary founders and businesses across real estate, hospitality, healthtech, agentic AI, and deeptech.",
+  metadataBase: new URL(siteUrl),
+  title: { default: "ZPlus Equity | Holding and Investment Company", template: "%s | ZPlus Equity" },
+  description,
+  applicationName: "ZPlus Equity",
+  openGraph: { type: "website", siteName: "ZPlus Equity", locale: "en_US", url: "/", description },
+  twitter: { card: "summary_large_image", description },
+  // site is not public yet: keep it out of search engines (also sent as X-Robots-Tag in next.config)
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
