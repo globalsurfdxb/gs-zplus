@@ -8,7 +8,7 @@ import Tagline from "../../common/Tagline";
 import SectionTitle from "../../common/SectionTitle";
 import type { CapitalCard, CapitalData } from "../types";
 
-const ease = "duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]";
+const ease = "duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]";
 
 function Card({ card, index, active, onActivate }: { card: CapitalCard; index: number; active: boolean; onActivate: () => void }) {
   return (
