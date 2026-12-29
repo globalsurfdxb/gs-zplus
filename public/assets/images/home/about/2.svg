@@ -1,17 +1,18 @@
 <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_947_85)">
+<style>.d{stroke-dasharray:1;animation:draw 4s cubic-bezier(0.65,0,0.35,1) calc(var(--i) * 0.2s) infinite backwards}@keyframes draw{0%{stroke-dashoffset:1;opacity:0}2%{opacity:1}24%,84%{stroke-dashoffset:0;opacity:1}94%,100%{stroke-dashoffset:0;opacity:0}}.n{animation:nod 2s cubic-bezier(0.45,0,0.55,1) infinite}@keyframes nod{0%,100%{transform:translateY(0)}50%{transform:translateY(1.4px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<g>
 <mask id="mask0_947_85" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="30" height="30">
 <path d="M30 0H0V30H30V0Z" fill="white"/>
 </mask>
-<g mask="url(#mask0_947_85)">
+<g>
 <mask id="mask1_947_85" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="30" height="30">
 <path d="M0 3.8147e-06H30V30H0V3.8147e-06Z" fill="white"/>
 </mask>
-<g mask="url(#mask1_947_85)">
-<path d="M21.4453 7.32422C21.4453 10.8838 18.5596 13.7695 15 13.7695C11.4404 13.7695 8.55469 10.8838 8.55469 7.32422C8.55469 3.76459 11.4404 0.878908 15 0.878908C18.5596 0.878908 21.4453 3.76459 21.4453 7.32422Z" stroke-miterlimit="10" stroke="#0088FF"/>
+<g>
+<path d="M21.4453 7.32422C21.4453 10.8838 18.5596 13.7695 15 13.7695C11.4404 13.7695 8.55469 10.8838 8.55469 7.32422C8.55469 3.76459 11.4404 0.878908 15 0.878908C18.5596 0.878908 21.4453 3.76459 21.4453 7.32422Z" stroke-miterlimit="10" stroke="#0088FF" class="n"/>
 <path d="M25.716 26.3798L26.1328 29.1211H3.86719L4.28402 26.3798C5.0792 21.1498 9.57586 17.2852 14.866 17.2852H15.0937C20.4242 17.2852 24.9209 21.1498 25.716 26.3798Z" stroke-miterlimit="10" stroke="#0088FF"/>
-<path d="M15 29.1211V23.6426" stroke-miterlimit="10" stroke="#0088FF"/>
-<path d="M18.7103 17.9053L15 23.6426L11.2864 17.9001" stroke-miterlimit="10" stroke="#0088FF"/>
+<path d="M15 29.1211V23.6426" stroke-miterlimit="10" stroke="#0088FF" class="d" pathLength="1" style="--i:3"/>
+<path d="M18.7103 17.9053L15 23.6426L11.2864 17.9001" stroke-miterlimit="10" stroke="#0088FF" class="d" pathLength="1" style="--i:0"/>
 </g>
 </g>
 </g>
