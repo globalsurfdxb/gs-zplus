@@ -1,0 +1,118 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
+import { cn } from "@/lib/utils";
+import { footerData as data } from "./footerData";
+
+const ease = "duration-300 ease-[cubic-bezier(0.65,0,0.35,1)]";
+
+export default function Footer() {
+  const pathname = usePathname();
+  const lenis = useLenis();
+
+  const scrollToTop = () => (lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  return (
+    <footer className="relative overflow-hidden bg-[#191C19] pt-140 text-white">
+      <div className="container relative">
+        {/* one grid, so the socials line up with the nav column, which sizes to its links */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto]">
+          <Link href="/" aria-label="ZPlus Equity home" className="w-fit lg:self-end">
+            <Image
+              src="/assets/logos/logo-footer.svg"
+              alt="ZPlus Equity"
+              width={301}
+              height={77}
+              className="h-auto w-[clamp(180px,180px+(100vw-390px)*121/1530,301px)]"
+            />
+          </Link>
+
+          <ul className="mt-40 flex gap-[10px] lg:mt-0 lg:self-end">
+            {data.socials.map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className={cn("flex size-[clamp(36px,36px+(100vw-390px)*4/1530,40px)] items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-primary", ease)}
+                >
+                  <Image src={social.icon} alt="" width={20} height={20} aria-hidden className="size-[clamp(16px,16px+(100vw-390px)*4/1530,20px)]" />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div aria-hidden className="col-span-full mt-80 h-px bg-[#FFFFFF1A] lg:mt-[80px]" />
+
+          <address className="flex flex-col gap-30 pt-80 text-20 not-italic lg:gap-[30px] lg:pt-[80px]">
+            <p className="leading-[1.4]" dangerouslySetInnerHTML={{ __html: data.address }} />
+            <a href={`tel:${data.phone.replace(/\s/g, "")}`} className="w-fit leading-[1.2] tracking-[-0.02em] text-[#ECEEEC] transition-colors hover:text-primary">
+              {data.phone}
+            </a>
+            <a href={`mailto:${data.email}`} className="w-fit leading-[1.4] underline decoration-1 underline-offset-[0.2em] [text-decoration-skip-ink:none] transition-colors hover:text-primary">
+              {data.email}
+            </a>
+          </address>
+
+          <nav aria-label="Footer" className="mt-60 lg:mt-0 lg:pt-[80px] lg:pr-[80px] min-[1900px]:pr-[85px]">
+            <ul className="grid w-fit grid-flow-col grid-cols-[auto_auto] grid-rows-4 gap-x-140 gap-y-[25px] text-24 leading-[1.2] tracking-[-0.02em]">
+              {data.nav.map((item) => {
+                const current = pathname === item.link;
+                return (
+                  <li key={item.label}>
+                    <Link
+                      href={item.link}
+                      aria-current={current ? "page" : undefined}
+                      className={cn("transition-colors hover:text-white", ease, current ? "text-white" : "text-white/50")}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+
+        {/* watermark logo; the legal bar sits over it from 1024px up */}
+        <div className="relative mt-80 lg:mt-[80px]">
+          {/* SVG carries 20% opacity; 85% on top matches how Figma renders it (Chrome shows #0088FF slightly brighter) */}
+          <Image src="/assets/logos/logo-watermark-footer.svg" alt="" width={1713} height={307} aria-hidden className="h-auto w-full opacity-85" />
+
+          <div className="relative z-10 flex flex-col gap-30 py-40 lg:absolute lg:inset-x-0 lg:bottom-[120px] min-[1900px]:bottom-[121px] lg:flex-row lg:items-end lg:justify-between lg:py-0">
+            <div className="flex flex-wrap items-center gap-x-50 gap-y-20 lg:gap-x-[50px] text-[12px] leading-[1.3] font-medium text-white/40">
+              {data.legal.map((item) => (
+                <Link key={item.label} href={item.link} className="transition-colors hover:text-white">
+                  {item.label}
+                </Link>
+              ))}
+              <p>{data.copyright}</p>
+            </div>
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className={cn(
+                "flex h-[44px] w-[58.67px] shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-white/50 transition-colors hover:border-white hover:bg-white hover:text-[#191C19] lg:self-auto",
+                ease,
+              )}
+            >
+              {/* 13.5 × 15.81 including its rounded stroke, per Figma */}
+              <svg viewBox="0 0 13.5 15.81" fill="none" aria-hidden className="w-[13.5px]">
+                <path d="M6.75 14.91V.9M.9 6.75L6.75.9l5.85 5.85" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* fades the lower watermark into the background */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[min(11.26vw,216.2px)] bg-[linear-gradient(180deg,rgb(25_28_25/0)_0%,#191C19_100%)]" />
+    </footer>
+  );
+}
