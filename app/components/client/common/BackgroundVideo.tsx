@@ -31,8 +31,24 @@ export default function BackgroundVideo({ video, priority = false }: { video: Vi
       },
       { rootMargin: "200px 0px" },
     );
-    observer.observe(el);
-    return () => observer.disconnect();
+    // videos wait for the home intro, so decoding never competes with its animation
+    const root = document.documentElement;
+    let wait: MutationObserver | undefined;
+    if (root.dataset.intro === "play") {
+      wait = new MutationObserver(() => {
+        if (root.dataset.intro === "play") return;
+        wait?.disconnect();
+        observer.observe(el);
+      });
+      wait.observe(root, { attributes: true, attributeFilter: ["data-intro"] });
+    } else {
+      observer.observe(el);
+    }
+
+    return () => {
+      wait?.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   return (
