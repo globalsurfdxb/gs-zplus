@@ -92,13 +92,13 @@ export default function Header() {
               width={205}
               height={53}
               loading="eager"
-              className="h-auto w-[clamp(130px,130px+(100vw-390px)*75/1530,205px)]"
+              className="h-auto w-[clamp(130px,130px+(100vw-390px)*75/1530,205px)] xl:w-[clamp(158px,158px+(100vw-1280px)*47/640,205px)]"
             />
           </Link>
 
           {/* between logo and button below 3xl; exact centre of the bar from 3xl up */}
           <nav aria-label="Main" className="hidden xl:block 3xl:absolute 3xl:inset-x-0 3xl:mx-auto 3xl:w-fit">
-            <ul className="flex items-center gap-[clamp(12px,12px+(100vw-1280px)*18/160,30px)]">
+            <ul className="flex items-center gap-[clamp(10px,10px+(100vw-1280px)*18/160,28px)]">
               {data.nav.map((item, i) => {
                 const current = pathname === item.path;
                 return (

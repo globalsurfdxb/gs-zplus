@@ -101,7 +101,7 @@ export default function Footer() {
               {...press}
               aria-label="Back to top"
               className={cn(
-                "flex h-[44px] w-[58.67px] shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-white/50 transition-colors hover:border-white hover:bg-white hover:text-[#191C19] lg:self-auto",
+                "flex h-[44px] w-[58.67px] shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-white/50 transition-colors hover:border-primary hover:bg-primary lg:self-auto",
                 ease,
               )}
             >

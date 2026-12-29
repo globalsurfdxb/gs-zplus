@@ -13,14 +13,15 @@ import type { CompaniesData, Company } from "../types";
 
 function Card({ company, index }: { company: Company; index: number }) {
   return (
-    <article data-rv-item="card" style={{ "--i": index } as CSSProperties} className="flex flex-col">
+    <article data-rv-item="card" style={{ "--i": index } as CSSProperties} className="group/card flex flex-col">
       <div className="relative aspect-[547/361] overflow-hidden rounded-[5px]">
         <Image
           src={company.image}
           alt=""
           fill
           sizes="(min-width: 1280px) 33vw, (min-width: 1024px) 40vw, (min-width: 768px) 45vw, 85vw"
-          className="object-cover"
+          // slow zoom on card hover
+          className="object-cover transition-[scale] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/card:scale-106"
         />
         <div className="absolute bottom-30 left-30 flex h-[clamp(48px,48px+(100vw-390px)*15/1530,63px)] w-[clamp(106px,106px+(100vw-390px)*33/1530,139px)] items-center justify-center rounded-[4px] bg-black/20 backdrop-blur-[10px]">
           <Image src={company.logo} alt={company.name} width={114} height={36} className="h-auto w-[clamp(87px,87px+(100vw-390px)*27/1530,114px)]" />

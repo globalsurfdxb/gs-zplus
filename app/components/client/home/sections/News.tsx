@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import Tagline from "../../common/Tagline";
@@ -9,8 +9,8 @@ import PrimaryButton from "../../common/PrimaryButton";
 import type { NewsData, NewsItem } from "../types";
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-// one soft, long ease for every part of the row, so it opens as a single motion
-const ease = "duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]";
+// one long ease-in-out for every part of the row: the closing and opening rows trade height in step
+const ease = "duration-900 ease-[cubic-bezier(0.76,0,0.24,1)]";
 
 /** 2026-09-12 → 12 SEP 2026 */
 function formatDate(iso: string) {
@@ -20,10 +20,11 @@ function formatDate(iso: string) {
 
 /** rows expand on hover from 1024px up: background, larger image, description (the Figma states; only the motion is
  *  styled: the tint sweeps in from the left and the description rises in once the row has opened) */
-function Row({ item, active, onActivate }: { item: NewsItem; active: boolean; onActivate: () => void }) {
+function Row({ item, active, onActivate, onHover, onLeave }: { item: NewsItem; active: boolean; onActivate: () => void; onHover: () => void; onLeave: () => void }) {
   return (
     <article
-      onMouseEnter={onActivate}
+      onMouseEnter={onHover}
+      onMouseLeave={onLeave}
       onFocus={onActivate}
       className={cn(
         "relative flex flex-col gap-20 py-30 md:flex-row md:items-center md:gap-60 lg:py-[30px] lg:pr-[clamp(30px,30px+(100vw-1024px)*85.67/876,115.67px)]",
@@ -61,7 +62,15 @@ function Row({ item, active, onActivate }: { item: NewsItem; active: boolean; on
             <span aria-hidden>|</span>
             <span>{item.category}</span>
           </p>
-          <h3 className={cn("text-32 leading-[1.3125] tracking-[-0.06em] text-secondary transition-[margin]", ease, active ? "mt-[15px] lg:mt-50" : "mt-[15px] lg:mt-[30px]")}>
+          {/* 1024+: wraps at its open-row width in both states (row − padding − open image − gaps − button), so it never re-wraps mid-animation */}
+          <h3
+            className={cn(
+              "text-32 leading-[1.3125] tracking-[-0.06em] text-secondary transition-[margin]",
+              "lg:max-w-[min(655px,calc(100cqw-clamp(30px,30px+(100vw-1024px)*85.67/876,115.67px)-min(28.49vw,547px)-310px))]",
+              ease,
+              active ? "mt-[15px] lg:mt-50" : "mt-[15px] lg:mt-[30px]",
+            )}
+          >
             {item.title}
           </h3>
           {item.description && (
@@ -71,7 +80,8 @@ function Row({ item, active, onActivate }: { item: NewsItem; active: boolean; on
                   className={cn(
                     "text-description max-w-[655px] pt-20 text-[#7F858A] transition-[translate,opacity]",
                     ease,
-                    active ? "translate-y-0 opacity-100 delay-150" : "translate-y-3 opacity-0",
+                    // rises in once the row is opening; fades out quickly as it closes
+                    active ? "translate-y-0 opacity-100 delay-250" : "translate-y-3 opacity-0 duration-300",
                   )}
                 >
                   {item.description}
@@ -89,6 +99,14 @@ function Row({ item, active, onActivate }: { item: NewsItem; active: boolean; on
 export default function News({ data }: { data: NewsData }) {
   // the last hovered row stays expanded; the first starts expanded
   const [active, setActive] = useState(0);
+  // hover intent: a row opens only once the pointer settles, so sweeping across the list doesn't open every row
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const hover = (i: number) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setActive(i), 120);
+  };
+  const leave = () => clearTimeout(timer.current);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
     <section className="section-bottom-spacing">
@@ -111,14 +129,14 @@ export default function News({ data }: { data: NewsData }) {
                 data-rv-item
                 style={{ "--i": i } as CSSProperties}
                 className={cn(
-                  "border-t transition-colors",
+                  "@container border-t transition-colors",
                   ease,
                   // no divider on top of the list, or (1024+) next to the expanded row
                   i === 0 || active === i || active === i - 1 ? "border-transparent" : "border-[#4C555C1A]",
                   i > 0 && "max-lg:border-[#4C555C1A]",
                 )}
               >
-                <Row item={item} active={active === i} onActivate={() => setActive(i)} />
+                <Row item={item} active={active === i} onActivate={() => setActive(i)} onHover={() => hover(i)} onLeave={leave} />
               </div>
             ))}
           </div>

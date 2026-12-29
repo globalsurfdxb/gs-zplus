@@ -8,7 +8,7 @@ import Tagline from "../../common/Tagline";
 import SectionTitle from "../../common/SectionTitle";
 import type { CapitalCard, CapitalData } from "../types";
 
-const ease = "duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]";
+const ease = "duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]";
 
 function Card({ card, index, active, onActivate }: { card: CapitalCard; index: number; active: boolean; onActivate: () => void }) {
   return (
@@ -17,14 +17,18 @@ function Card({ card, index, active, onActivate }: { card: CapitalCard; index: n
       onClick={onActivate}
       data-rv-item="card"
       style={{ "--i": index } as CSSProperties}
-      className="flex aspect-[408/504] min-h-0 select-none flex-col overflow-hidden"
+      // the body sizes to its text and the image takes what's left; taller where cards are narrow (1024–1600) so the text fits
+      className="@container-[size] flex aspect-[408/504] select-none flex-col lg:aspect-[408/630] 2xl:aspect-[408/560] 3xl:aspect-[408/504]"
     >
-      <div className={cn("relative shrink-0 overflow-hidden rounded-[5px] transition-[height]", ease, active ? "h-[41%]" : "h-[62.5%]")}>
-        <Image src={card.image} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 45vw, 85vw" className="object-cover object-top" />
+      <div className="relative min-h-[110px] flex-1 overflow-hidden rounded-[5px]">
+        {/* fixed-height photo: the box crops it as the card opens, so it never rescales mid-animation */}
+        <div className="absolute inset-x-0 top-0 h-[max(100%,65cqh)]">
+          <Image src={card.image} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 768px) 45vw, 85vw" className="object-cover object-top" />
+        </div>
         <div aria-hidden className="absolute inset-0 bg-linear-180/srgb from-black/0 from-50% to-black/50 to-100%" />
       </div>
 
-      <div className={cn("flex min-h-0 flex-1 flex-col overflow-hidden rounded-[5px] border p-30 transition-colors", ease, active ? "border-transparent bg-primary text-white" : "border-secondary/2 bg-cream-background text-secondary")}>
+      <div className={cn("flex shrink-0 flex-col rounded-[5px] border p-30 transition-colors", ease, active ? "border-transparent bg-primary text-white" : "border-secondary/2 bg-cream-background text-secondary")}>
         <span
           className={cn(
             "flex size-[clamp(40px,40px+(100vw-390px)*10/1530,50px)] shrink-0 items-center justify-center rounded-[4px] border transition-colors",
@@ -73,20 +77,25 @@ export default function Capital({ data }: { data: CapitalData }) {
         <div data-rv-group className="mt-50">
           <Swiper
             className="!overflow-visible"
-            spaceBetween={16}
+            spaceBetween={12}
             slidesPerView={1.2}
             breakpoints={{
-              640: { slidesPerView: 1.8 },
-              768: { slidesPerView: 2.2, spaceBetween: 20 },
-              1024: { slidesPerView: 3.2, spaceBetween: 24 },
-              1280: { slidesPerView: 4, spaceBetween: 29 },
+              640: { slidesPerView: 1.8, spaceBetween: 14 },
+              768: { slidesPerView: 2.2, spaceBetween: 16 },
+              1024: { slidesPerView: 3.2, spaceBetween: 18 },
+              1280: { slidesPerView: 4, spaceBetween: 20 },
+              1440: { slidesPerView: 4, spaceBetween: 24 },
+              1601: { slidesPerView: 4, spaceBetween: 26 },
+              1900: { slidesPerView: 4, spaceBetween: 29 },
             }}
           >
             {data.cards.map((card, i) => (
               <SwiperSlide
                 key={card.title}
                 className={cn(
-                  "w-[calc((100%-16px)/1.2)] sm:w-[calc((100%-16px)/1.8)] md:w-[calc((100%-40px)/2.2)] lg:w-[calc((100%-72px)/3.2)] xl:w-[calc((100%-90px)/4)]",
+                  // widths before Swiper loads, matching its gaps: (100% - gap × (slides − 1)) / slides
+                  "w-[calc((100%-2.4px)/1.2)] sm:w-[calc((100%-11.2px)/1.8)] md:w-[calc((100%-19.2px)/2.2)] lg:w-[calc((100%-39.6px)/3.2)]",
+                  "xl:w-[calc((100%-60px)/4)] 2xl:w-[calc((100%-72px)/4)] 3xl:w-[calc((100%-78px)/4)] min-[1900px]:w-[calc((100%-87px)/4)]",
                   i % 2 === 1 && "pt-[clamp(18px,18px+(100vw-390px)*19/1530,37px)]",
                 )}
               >
