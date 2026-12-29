@@ -47,7 +47,7 @@ export default function Companies({ data }: { data: CompaniesData }) {
     <section className="section-spacing overflow-hidden">
       <div className="container">
         <Tagline text={data.tagline} />
-        <div className="mt-40 flex items-end justify-between gap-30 lg:mt-60">
+        <div className="mt-40 flex flex-col items-start gap-x-30 gap-y-20 md:flex-row md:items-end md:justify-between lg:mt-60">
           <SectionTitle title={data.title} className="text-secondary" />
           <div data-rv="up" className="flex gap-[10px] [--d:2]">
             <SliderButton direction="prev" onClick={() => swiper?.slidePrev()} disabled={edges.start} />
