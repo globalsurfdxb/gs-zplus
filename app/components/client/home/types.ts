@@ -2,6 +2,10 @@ import type { ButtonData } from "../common/PrimaryButton";
 import type { VideoSources } from "../common/BackgroundVideo";
 
 export type HeroData = {
+  /** home intro: words either side of the opening window */
+  introWords: [string, string];
+  /** tiny blurred poster (data URL) shown until the real poster loads */
+  posterBlur?: string;
   tagline: string;
   /** text or CMS HTML */
   title: string;

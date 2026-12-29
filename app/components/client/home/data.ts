@@ -3,8 +3,10 @@ import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, 
 export const heroData: HeroData = {
   tagline: "Holding and Investment Company",
   title: "Investing in the Extraordinary.",
+  introWords: ["Investing in", "the Extraordinary."],
   button: { label: "Explore Our Investments", link: "#" },
   poster: "/assets/images/home/hero/hero-poster.webp",
+  posterBlur: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAANCAIAAAA8DjmHAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAGKADAAQAAAABAAAADQAAAABKNW1fAAAC6UlEQVQoFSWTWW8cRRDH+5pjZ2Ztb9brrI2DA4nIgRKJSEGIz8r34BF44gFQIIEIY5sgnF3v7ozn6rn6pibUQ/W/VdW/rp6qwd/8cqMdxog5BIaRwyAcGOwsAm9BWmdH5yAwLmMMNMLOYgRnHSGISS4QIggpPIJG1P9+XMeTiIwekhG2BmFijaEgR9p4DzA/xDArthVIRoD+gUCch5EeszADhtXWWEt9oBLdaxxYwaM47gzxsYM0sLEciliX7yhGkxCqcsY5iu0eM7VEyrnIs07LnHc0SAjx+rZsNMK6D45Pdw07DERtJ/AynyLfpyyhAhnlG0wR3ACFq0FZoZC1NgnZoEXblPuq7g3LeUPsEAeMDJHkWA6m6QvisUnMYkfZs09nr968tYhAeUDEJFQG94oURXHs4ZS7qh2MMK/P18ZzycT//HTWtU1YFeHRnNY7oRFZLg7jmNw7miDbe5aHqNZDuYickn2IdZamF+dXWsrD6cRZ2zSdGAQ8Exs9n+CjPRYxsykqbEWATdNUZBa2U9eUVamHJsu7ruFtmRf5TnV8k7en+2zP18YMe4l/EDKsbFG2SHD4EEw1CXOPTmLftTfbDWzzTxbBD7/nXzx82FnOq1qL/p9VHXmIkuBmveKI/bZKH50ta97Op6io6r5NYF601mczlt6m0FyLBdk2JuP9PPGuN/mdiNxJ/Cd3w48OPOr5R/OkHNRNya+3JXbSGTmF7lDEu46abrNLtZIEk7pthdBkt82kNvMpu7zeMTP409ltb5FWURQUSlYa5sSbh6Ea+girB6ez48ODNK/quoTJiqIQY9wMshUeffDZ469ePL96d/XTxe58lX398vmPF+vv/lj1Ui0PpqE/CSh6evZxWbRJvO8RorW8LYfOMOonZStXWacMEdDtdcaTxf1v36wvs/rtdW1lC2MplPry8T34657dX/779zoJ/eUszNvh+1/f/fm+OlkkgyI//7V5dZm+zxSA7h6f/AdMwekYWo+TMQAAAABJRU5ErkJggg==",
   video: {
     mp4: "/assets/videos/home/hero/hero.mp4",
     mobileMp4: "/assets/videos/home/hero/hero-mobile.mp4",
