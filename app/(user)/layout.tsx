@@ -4,6 +4,9 @@ import "../globals.css";
 import LenisProvider from "../components/client/layout/LenisProvider";
 import Header from "../components/client/layout/Header";
 import Footer from "../components/client/layout/Footer";
+import IntroScrollLock from "../components/client/layout/IntroScrollLock";
+import RevealObserver from "../components/client/animations/RevealObserver";
+import { INTRO_ENABLED, introScript } from "@/lib/intro";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -33,9 +36,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} h-full antialiased`}>
+    // the intro script sets data-intro on <html> before React loads
+    <html lang="en" className={`${montserrat.variable} h-full antialiased`} suppressHydrationWarning>
+      {INTRO_ENABLED && (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        </head>
+      )}
       <body className="min-h-full flex flex-col">
         <LenisProvider>
+          {INTRO_ENABLED && <IntroScrollLock />}
+          <RevealObserver />
           <Header />
           <main className="flex flex-1 flex-col">{children}</main>
           <Footer />
