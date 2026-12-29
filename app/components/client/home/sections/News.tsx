@@ -122,7 +122,7 @@ export default function News({ data }: { data: NewsData }) {
             </div>
           </div>
 
-          <div data-rv-group className="mt-50">
+          <div data-rv-group className="mt-[10px] lg:mt-50">
             {data.items.map((item, i) => (
               <div
                 key={item.title}
