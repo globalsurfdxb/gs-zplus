@@ -117,3 +117,14 @@ export type NewsData = {
   button: ButtonData;
   items: NewsItem[];
 };
+
+export type PartnerData = {
+  tagline: string;
+  /** text or CMS HTML */
+  title: string;
+  points: string[];
+  /** text or CMS HTML */
+  description: string;
+  button: ButtonData;
+  image: string;
+};

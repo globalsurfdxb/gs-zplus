@@ -1,4 +1,4 @@
-import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, SectorsData, SustainableData, CompaniesData, NewsData } from "./types";
+import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, SectorsData, SustainableData, CompaniesData, NewsData, PartnerData } from "./types";
 
 export const heroData: HeroData = {
   tagline: "Holding and Investment Company",
@@ -216,4 +216,18 @@ export const newsData: NewsData = {
       link: "/news/zplus-expands-real-estate-investment-portfolio",
     },
   ],
+};
+
+// TODO: confirm partnership link
+export const partnerData: PartnerData = {
+  tagline: "Partner with ZPLUS",
+  title: "Let’s build what<br /> comes next.",
+  points: [
+    "For founders creating something new.",
+    "For business owners ready for their next chapter.",
+    "For partners who share a long-term vision.",
+  ],
+  description: "We welcome conversations with people turning ambitious ideas<br /> into meaningful businesses.",
+  button: { label: "Discuss a Partnership", link: "/contact" },
+  image: "/assets/images/home/partner/bg.jpg",
 };
