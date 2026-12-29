@@ -6,10 +6,8 @@ export const heroData: HeroData = {
   button: { label: "Explore Our Investments", link: "/investments" },
   poster: "/assets/images/home/hero/hero-poster.webp",
   video: {
-    av1: "/assets/videos/home/hero/hero-av1.mp4",
     mp4: "/assets/videos/home/hero/hero.mp4",
     mobileMp4: "/assets/videos/home/hero/hero-mobile.mp4",
-    mobileAv1: "/assets/videos/home/hero/hero-av1-mobile.mp4",
   },
 };
 
