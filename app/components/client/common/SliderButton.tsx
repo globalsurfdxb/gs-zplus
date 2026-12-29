@@ -1,4 +1,7 @@
+"use client";
+
 import { cn } from "@/lib/utils";
+import { press } from "../animations/press";
 
 type Props = {
   direction: "prev" | "next";
@@ -16,6 +19,7 @@ export default function SliderButton({ direction, onClick, disabled, className }
       type="button"
       onClick={onClick}
       disabled={disabled}
+      {...press}
       aria-label={direction === "prev" ? "Previous slide" : "Next slide"}
       className={cn(
         "flex size-[clamp(44px,44px+(100vw-390px)*16/1510,60px)] shrink-0 cursor-pointer items-center justify-center rounded-full border border-primary text-primary",
