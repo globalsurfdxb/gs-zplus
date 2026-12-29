@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
+import { Swiper, SwiperSlide } from "swiper/react";
 import { cn } from "@/lib/utils";
 import Tagline from "../../common/Tagline";
 import SectionTitle from "../../common/SectionTitle";
@@ -109,7 +110,7 @@ export default function News({ data }: { data: NewsData }) {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
-    <section className="section-bottom-spacing">
+    <section className="section-bottom-spacing overflow-x-clip">
       <div className="container">
         {/* separator from the section above, spanning the content width */}
         <div className="section-top-spacing relative">
@@ -122,7 +123,42 @@ export default function News({ data }: { data: NewsData }) {
             </div>
           </div>
 
-          <div data-rv-group className="mt-[10px] lg:mt-50">
+          {/* below 1024: a swiper of cards */}
+          <div data-rv-group className="mt-40 lg:hidden">
+            <Swiper
+              className="!overflow-visible"
+              spaceBetween={12}
+              slidesPerView={1.15}
+              breakpoints={{
+                640: { slidesPerView: 1.6, spaceBetween: 14 },
+                768: { slidesPerView: 2.2, spaceBetween: 16 },
+              }}
+            >
+              {data.items.map((item, i) => (
+                <SwiperSlide
+                  key={item.title}
+                  // widths before Swiper loads, matching its gaps
+                  className="w-[calc((100%-1.8px)/1.15)] sm:w-[calc((100%-8.4px)/1.6)] md:w-[calc((100%-19.2px)/2.2)]"
+                >
+                  <article data-rv-item="card" style={{ "--i": i } as CSSProperties} className="flex flex-col items-start">
+                    <div className="relative aspect-[292/168] w-full overflow-hidden rounded-[5px]">
+                      <Image src={item.image} alt="" fill sizes="(min-width: 768px) 45vw, 85vw" className="object-cover" />
+                    </div>
+                    <p className="mt-20 flex gap-[12px] text-14 leading-none font-medium uppercase text-[#7F858A]">
+                      <time dateTime={item.date}>[{formatDate(item.date)}]</time>
+                      <span aria-hidden>|</span>
+                      <span>{item.category}</span>
+                    </p>
+                    <h3 className="mt-[15px] text-32 leading-[1.3125] tracking-[-0.06em] text-secondary">{item.title}</h3>
+                    <PrimaryButton label="Read More" srLabel={item.title} link={item.link} className="mt-20" />
+                  </article>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+
+          {/* 1024+: rows that open on hover */}
+          <div data-rv-group className="mt-50 hidden lg:block">
             {data.items.map((item, i) => (
               <div
                 key={item.title}
@@ -131,9 +167,8 @@ export default function News({ data }: { data: NewsData }) {
                 className={cn(
                   "@container border-t transition-colors",
                   ease,
-                  // no divider on top of the list, or (1024+) next to the expanded row
+                  // no divider on top of the list, or next to the expanded row
                   i === 0 || active === i || active === i - 1 ? "border-transparent" : "border-[#4C555C33]",
-                  i > 0 && "max-lg:border-[#4C555C33]",
                 )}
               >
                 <Row item={item} active={active === i} onActivate={() => setActive(i)} onHover={() => hover(i)} onLeave={leave} />
