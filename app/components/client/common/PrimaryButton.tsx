@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { press } from "../animations/press";
+import { liquidFill } from "../animations/liquid";
 
 export type ButtonData = { label: string; link: string };
 
@@ -42,12 +43,10 @@ const variants: Record<Variant, { button: string; icon: string }> = {
 export default function PrimaryButton({ label, srLabel, link, variant = "primary", onClick, type = "button", className }: Props) {
   const v = variants[variant];
   const classes = cn(
-    "group/btn relative isolate inline-flex h-[clamp(44px,44px+(100vw-390px)*16/1510,60px)] w-fit items-center gap-20 overflow-hidden rounded-full border px-30",
+    "group/btn inline-flex h-[clamp(44px,44px+(100vw-390px)*16/1510,60px)] w-fit items-center gap-20 rounded-full border px-30",
     "text-14 leading-[1.21428571] font-medium uppercase whitespace-nowrap",
     "transition-colors focus-visible:outline-2 focus-visible:outline-offset-4",
-    // hover fill rises from the bottom with a curved surface, like liquid, and drains back down
-    "before:absolute before:inset-0 before:-z-1 before:transition-[clip-path] before:duration-450 before:ease-[cubic-bezier(0.65,0,0.35,1)] before:content-['']",
-    "before:[clip-path:ellipse(75%_0%_at_50%_100%)] hover:before:[clip-path:ellipse(75%_160%_at_50%_100%)] focus-visible:before:[clip-path:ellipse(75%_160%_at_50%_100%)]",
+    liquidFill,
     ease,
     v.button,
     className,
