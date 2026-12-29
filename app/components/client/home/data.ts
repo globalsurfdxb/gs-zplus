@@ -1,4 +1,4 @@
-import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, SectorsData, SustainableData, CompaniesData } from "./types";
+import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, SectorsData, SustainableData, CompaniesData, NewsData } from "./types";
 
 export const heroData: HeroData = {
   tagline: "Holding and Investment Company",
@@ -178,6 +178,42 @@ export const companiesData: CompaniesData = {
       image: "/assets/images/home/companies/3.jpg",
       logo: "/assets/images/home/companies/logos/3.png",
       link: "/companies/spacira-real-estate",
+    },
+  ],
+};
+
+// TODO: confirm article links; placeholder descriptions for items 2 and 3
+export const newsData: NewsData = {
+  tagline: "News & Group Updates",
+  title: "Latest from ZPLUS",
+  button: { label: "All Updates", link: "/news" },
+  items: [
+    {
+      date: "2026-09-12",
+      category: "Investment",
+      title: "Supporting Innovation in a Connected World",
+      description:
+        "We invest in innovative businesses and technologies that strengthen connections, create new opportunities, and drive sustainable growth across industries and markets.",
+      image: "/assets/images/home/news/1.jpg",
+      link: "/news/supporting-innovation-in-a-connected-world",
+    },
+    {
+      date: "2026-09-24",
+      category: "Technology",
+      title: "Investing in the Future of Smart Technology",
+      description:
+        "We back companies building intelligent systems, connected devices, and AI-driven platforms that make businesses more efficient and everyday experiences more seamless.",
+      image: "/assets/images/home/news/2.jpg",
+      link: "/news/investing-in-the-future-of-smart-technology",
+    },
+    {
+      date: "2026-10-08",
+      category: "Real Estate",
+      title: "ZPLUS Expands Real Estate Investment Portfolio",
+      description:
+        "Our latest real estate investments focus on technology-enabled residential and commercial assets designed for long-term value, wellbeing, and intelligent operations.",
+      image: "/assets/images/home/news/3.jpg",
+      link: "/news/zplus-expands-real-estate-investment-portfolio",
     },
   ],
 };

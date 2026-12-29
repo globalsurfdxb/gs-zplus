@@ -98,3 +98,22 @@ export type CompaniesData = {
   title: string;
   companies: Company[];
 };
+
+export type NewsItem = {
+  /** ISO date, e.g. 2026-09-12 */
+  date: string;
+  category: string;
+  title: string;
+  /** revealed when the row is hovered */
+  description: string;
+  image: string;
+  link: string;
+};
+
+export type NewsData = {
+  tagline: string;
+  /** text or CMS HTML */
+  title: string;
+  button: ButtonData;
+  items: NewsItem[];
+};
