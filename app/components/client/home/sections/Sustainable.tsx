@@ -16,13 +16,13 @@ export default function Sustainable({ data }: { data: SustainableData }) {
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
-  const sectionRef = useRef<HTMLElement>(null);
+  const pillarsRef = useRef<HTMLDivElement>(null);
 
-  // the timer only runs while the section is on screen
+  // the timer only runs while the pillar row itself is on screen (at least half of it)
   useEffect(() => {
-    const el = sectionRef.current;
+    const el = pillarsRef.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.5 });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -66,9 +66,8 @@ export default function Sustainable({ data }: { data: SustainableData }) {
     );
   };
 
-
   return (
-    <section ref={sectionRef} className="section-spacing relative overflow-hidden bg-black text-white">
+    <section className="section-spacing relative overflow-hidden bg-black text-white">
       <div data-rv="media" className="absolute inset-0">
         {data.pillars.map((pillar, i) => (
           <Image
@@ -104,30 +103,32 @@ export default function Sustainable({ data }: { data: SustainableData }) {
           </div>
         </div>
 
-        {/* tablet and desktop: side by side */}
-        <ul data-rv-group className="mt-140 hidden gap-x-[80px] md:grid md:grid-cols-2 min-[1900px]:gap-x-[84px]">
-          {data.pillars.map((pillar, i) => (
-            <li key={pillar.label} data-rv-item style={{ "--i": i } as CSSProperties}>
-              {renderPillar(i)}
-            </li>
-          ))}
-        </ul>
-
-        {/* mobile: swiper, kept in step with the active pillar */}
-        <div data-rv-group className="mt-140 md:hidden">
-          <Swiper
-            className="!overflow-visible"
-            spaceBetween={16}
-            slidesPerView={1.15}
-            onSwiper={setSwiper}
-            onSlideChange={(s) => setActive(s.activeIndex)}
-          >
+        <div ref={pillarsRef} className="mt-140">
+          {/* tablet and desktop: side by side */}
+          <ul data-rv-group className="hidden gap-x-[80px] md:grid md:grid-cols-2 min-[1900px]:gap-x-[84px]">
             {data.pillars.map((pillar, i) => (
-              <SwiperSlide key={pillar.label} data-rv-item style={{ "--i": i } as CSSProperties}>
+              <li key={pillar.label} data-rv-item style={{ "--i": i } as CSSProperties}>
                 {renderPillar(i)}
-              </SwiperSlide>
+              </li>
             ))}
-          </Swiper>
+          </ul>
+
+          {/* mobile: swiper, kept in step with the active pillar */}
+          <div data-rv-group className="md:hidden">
+            <Swiper
+              className="!overflow-visible"
+              spaceBetween={16}
+              slidesPerView={1.15}
+              onSwiper={setSwiper}
+              onSlideChange={(s) => setActive(s.activeIndex)}
+            >
+              {data.pillars.map((pillar, i) => (
+                <SwiperSlide key={pillar.label} data-rv-item style={{ "--i": i } as CSSProperties}>
+                  {renderPillar(i)}
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
         </div>
       </div>
     </section>
