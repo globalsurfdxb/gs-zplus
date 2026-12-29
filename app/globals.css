@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/reveal.css";
 /* Swiper base styles in the base layer, so Tailwind utilities on slides can override them */
 @import "swiper/css" layer(base);
 
