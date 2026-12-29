@@ -3,7 +3,7 @@ import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, 
 export const heroData: HeroData = {
   tagline: "Holding and Investment Company",
   title: "Investing in the Extraordinary.",
-  button: { label: "Explore Our Investments", link: "/investments" },
+  button: { label: "Explore Our Investments", link: "#" },
   poster: "/assets/images/home/hero/hero-poster.webp",
   video: {
     mp4: "/assets/videos/home/hero/hero.mp4",
@@ -22,7 +22,7 @@ export const aboutData: AboutData = {
     { icon: "/assets/images/home/about/2.svg", label: "Private Equity" },
     { icon: "/assets/images/home/about/3.svg", label: "Venture Building" },
   ],
-  button: { label: "Explore Our Investments", link: "/investments" },
+  button: { label: "Explore Our Investments", link: "#" },
 };
 
 export const commitmentData: CommitmentData = {
@@ -151,7 +151,6 @@ export const sustainableData: SustainableData = {
   ],
 };
 
-// TODO: confirm company page links
 export const companiesData: CompaniesData = {
   tagline: "Our Companies",
   title: "The Businesses we Own.",
@@ -161,30 +160,30 @@ export const companiesData: CompaniesData = {
       category: "Technology",
       image: "/assets/images/home/companies/1.jpg",
       logo: "/assets/images/home/companies/logos/1.png",
-      link: "/companies/adroit-technology",
+      link: "#",
     },
     {
       name: "Reinvent AI Technology L.L.C.",
       category: "Technology",
       image: "/assets/images/home/companies/2.jpg",
       logo: "/assets/images/home/companies/logos/2.png",
-      link: "/companies/reinvent-ai-technology",
+      link: "#",
     },
     {
       name: "Spacira Real Estate L.L.C",
       category: "Real Estate",
       image: "/assets/images/home/companies/3.jpg",
       logo: "/assets/images/home/companies/logos/3.png",
-      link: "/companies/spacira-real-estate",
+      link: "#",
     },
   ],
 };
 
-// TODO: confirm article links; placeholder descriptions for items 2 and 3
+// TODO: placeholder descriptions for items 2 and 3
 export const newsData: NewsData = {
   tagline: "News & Group Updates",
   title: "Latest from ZPLUS",
-  button: { label: "All Updates", link: "/news" },
+  button: { label: "All Updates", link: "#" },
   items: [
     {
       date: "2026-09-12",
@@ -193,7 +192,7 @@ export const newsData: NewsData = {
       description:
         "We invest in innovative businesses and technologies that strengthen connections, create new opportunities, and drive sustainable growth across industries and markets.",
       image: "/assets/images/home/news/1.jpg",
-      link: "/news/supporting-innovation-in-a-connected-world",
+      link: "#",
     },
     {
       date: "2026-09-24",
@@ -202,7 +201,7 @@ export const newsData: NewsData = {
       description:
         "We back companies building intelligent systems, connected devices, and AI-driven platforms that make businesses more efficient and everyday experiences more seamless.",
       image: "/assets/images/home/news/2.jpg",
-      link: "/news/investing-in-the-future-of-smart-technology",
+      link: "#",
     },
     {
       date: "2026-10-08",
@@ -211,12 +210,11 @@ export const newsData: NewsData = {
       description:
         "Our latest real estate investments focus on technology-enabled residential and commercial assets designed for long-term value, wellbeing, and intelligent operations.",
       image: "/assets/images/home/news/3.jpg",
-      link: "/news/zplus-expands-real-estate-investment-portfolio",
+      link: "#",
     },
   ],
 };
 
-// TODO: confirm partnership link
 export const partnerData: PartnerData = {
   tagline: "Partner with ZPLUS",
   title: "Let’s build what<br /> comes next.",
@@ -226,6 +224,6 @@ export const partnerData: PartnerData = {
     "For partners who share a long-term vision.",
   ],
   description: "We welcome conversations with people turning ambitious ideas<br /> into meaningful businesses.",
-  button: { label: "Discuss a Partnership", link: "/contact" },
+  button: { label: "Discuss a Partnership", link: "#" },
   image: "/assets/images/home/partner/bg.jpg",
 };

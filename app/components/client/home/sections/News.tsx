@@ -94,7 +94,7 @@ export default function News({ data }: { data: NewsData }) {
           <div className="mt-50">
             {data.items.map((item, i) => (
               <div
-                key={item.link}
+                key={item.title}
                 className={cn(
                   "border-t transition-colors",
                   ease,
