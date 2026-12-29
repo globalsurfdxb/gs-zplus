@@ -28,7 +28,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <LenisProvider>
           <Header />
-          {children}
+          <main className="flex flex-1 flex-col">{children}</main>
           <Footer />
         </LenisProvider>
       </body>
