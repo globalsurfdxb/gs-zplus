@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "../globals.css";
 import LenisProvider from "../components/client/layout/LenisProvider";
+import Header from "../components/client/layout/Header";
 import Footer from "../components/client/layout/Footer";
 
 const montserrat = Montserrat({
@@ -26,6 +27,7 @@ export default function RootLayout({
     <html lang="en" className={`${montserrat.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <LenisProvider>
+          <Header />
           {children}
           <Footer />
         </LenisProvider>
