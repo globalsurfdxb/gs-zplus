@@ -93,9 +93,9 @@ export default function Header() {
             />
           </Link>
 
-          {/* between logo and button below 2xl; exact centre of the bar from 2xl up */}
-          <nav aria-label="Main" className="hidden xl:block 2xl:absolute 2xl:inset-x-0 2xl:mx-auto 2xl:w-fit">
-            <ul className="flex items-center gap-[clamp(12px,12px+(100vw-1280px)*18/320,30px)]">
+          {/* between logo and button below 3xl; exact centre of the bar from 3xl up */}
+          <nav aria-label="Main" className="hidden xl:block 3xl:absolute 3xl:inset-x-0 3xl:mx-auto 3xl:w-fit">
+            <ul className="flex items-center gap-[clamp(12px,12px+(100vw-1280px)*18/160,30px)]">
               {data.nav.map((item) => {
                 const current = pathname === item.link;
                 return (
