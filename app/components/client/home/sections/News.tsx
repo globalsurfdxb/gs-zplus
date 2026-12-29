@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import Tagline from "../../common/Tagline";
@@ -9,7 +9,8 @@ import PrimaryButton from "../../common/PrimaryButton";
 import type { NewsData, NewsItem } from "../types";
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-const ease = "duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]";
+// one soft, long ease for every part of the row, so it opens as a single motion
+const ease = "duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 /** 2026-09-12 → 12 SEP 2026 */
 function formatDate(iso: string) {
@@ -17,27 +18,28 @@ function formatDate(iso: string) {
   return `${day} ${MONTHS[Number(month) - 1]} ${year}`;
 }
 
-/** rows expand on hover from 1024px up: background, larger image, description */
+/** rows expand on hover from 1024px up: background, larger image, description (the Figma states; only the motion is
+ *  styled: the tint sweeps in from the left and the description rises in once the row has opened) */
 function Row({ item, active, onActivate }: { item: NewsItem; active: boolean; onActivate: () => void }) {
   return (
     <article
       onMouseEnter={onActivate}
       onFocus={onActivate}
       className={cn(
-        "relative flex flex-col gap-30 py-30 md:flex-row md:items-center md:gap-60 lg:py-[30px] lg:pr-[clamp(30px,30px+(100vw-1024px)*85.67/876,115.67px)]",
+        "relative flex flex-col gap-20 py-30 md:flex-row md:items-center md:gap-60 lg:py-[30px] lg:pr-[clamp(30px,30px+(100vw-1024px)*85.67/876,115.67px)]",
         "transition-[padding,gap]",
         ease,
         active ? "lg:gap-[60px] lg:pl-[30px] min-[1900px]:gap-[64px]" : "lg:gap-[100px]",
       )}
     >
-      {/* gradients can't transition, so the background fades in as a layer */}
+      {/* gradients can't transition, so the tint is a layer that sweeps in from the left */}
       <div
         aria-hidden
         className={cn(
-          "absolute inset-0 hidden rounded-[5px] bg-[linear-gradient(90deg,rgb(0_136_255/0.7)_0%,rgb(0_136_255/0.2)_100%)] transition-opacity lg:block",
+          "absolute inset-0 hidden rounded-[5px] bg-[linear-gradient(90deg,rgb(0_136_255/0.7)_0%,rgb(0_136_255/0.2)_100%)] transition-[clip-path,opacity] lg:block",
           ease,
           // Figma layer opacity 20%
-          active ? "opacity-20" : "opacity-0",
+          active ? "opacity-20 [clip-path:inset(0_0_0_0_round_5px)]" : "opacity-0 [clip-path:inset(0_100%_0_0_round_5px)]",
         )}
       />
 
@@ -52,20 +54,28 @@ function Row({ item, active, onActivate }: { item: NewsItem; active: boolean; on
         <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 547px, (min-width: 768px) 30vw, 100vw" className="object-cover" />
       </div>
 
-      <div className="relative flex flex-1 flex-col items-start gap-30 lg:flex-row lg:items-center lg:justify-between">
+      <div className="relative flex flex-1 flex-col items-start gap-20 lg:flex-row lg:gap-30 lg:items-center lg:justify-between">
         <div className="max-w-[720px]">
           <p className="flex gap-[12px] text-14 leading-none font-medium uppercase text-[#7F858A]">
             <time dateTime={item.date}>[{formatDate(item.date)}]</time>
             <span aria-hidden>|</span>
             <span>{item.category}</span>
           </p>
-          <h3 className={cn("text-32 leading-[1.3125] tracking-[-0.06em] text-secondary transition-[margin]", ease, active ? "mt-30 lg:mt-50" : "mt-30 lg:mt-[30px]")}>
+          <h3 className={cn("text-32 leading-[1.3125] tracking-[-0.06em] text-secondary transition-[margin]", ease, active ? "mt-[15px] lg:mt-50" : "mt-[15px] lg:mt-[30px]")}>
             {item.title}
           </h3>
           {item.description && (
             <div className={cn("hidden transition-[grid-template-rows,opacity] lg:grid", ease, active ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
               <div className="overflow-hidden">
-                <p className="text-description max-w-[655px] pt-20 text-[#7F858A]">{item.description}</p>
+                <p
+                  className={cn(
+                    "text-description max-w-[655px] pt-20 text-[#7F858A] transition-[translate,opacity]",
+                    ease,
+                    active ? "translate-y-0 opacity-100 delay-150" : "translate-y-3 opacity-0",
+                  )}
+                >
+                  {item.description}
+                </p>
               </div>
             </div>
           )}
@@ -84,22 +94,28 @@ export default function News({ data }: { data: NewsData }) {
     <section className="section-bottom-spacing">
       <div className="container">
         {/* separator from the section above, spanning the content width */}
-        <div className="section-top-spacing border-t border-black/20">
+        <div className="section-top-spacing relative">
+          <span aria-hidden data-rv="line" className="absolute inset-x-0 top-0 h-px bg-black/20" />
           <Tagline text={data.tagline} />
-          <div className="mt-60 flex flex-wrap items-center justify-between gap-30">
+          <div className="mt-40 flex flex-wrap items-center justify-between gap-30 lg:mt-60">
             <SectionTitle title={data.title} className="text-secondary" />
-            <PrimaryButton label={data.button.label} link={data.button.link} />
+            <div data-rv="up" className="[--d:2]">
+              <PrimaryButton label={data.button.label} link={data.button.link} />
+            </div>
           </div>
 
-          <div className="mt-50">
+          <div data-rv-group className="mt-50">
             {data.items.map((item, i) => (
               <div
                 key={item.title}
+                data-rv-item
+                style={{ "--i": i } as CSSProperties}
                 className={cn(
                   "border-t transition-colors",
                   ease,
-                  // no divider on top of the list, or next to the expanded row
+                  // no divider on top of the list, or (1024+) next to the expanded row
                   i === 0 || active === i || active === i - 1 ? "border-transparent" : "border-[#4C555C1A]",
+                  i > 0 && "max-lg:border-[#4C555C1A]",
                 )}
               >
                 <Row item={item} active={active === i} onActivate={() => setActive(i)} />
