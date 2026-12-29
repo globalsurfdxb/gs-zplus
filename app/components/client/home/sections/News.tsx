@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import Tagline from "../../common/Tagline";
@@ -20,10 +20,11 @@ function formatDate(iso: string) {
 
 /** rows expand on hover from 1024px up: background, larger image, description (the Figma states; only the motion is
  *  styled: the tint sweeps in from the left and the description rises in once the row has opened) */
-function Row({ item, active, onActivate }: { item: NewsItem; active: boolean; onActivate: () => void }) {
+function Row({ item, active, onActivate, onHover, onLeave }: { item: NewsItem; active: boolean; onActivate: () => void; onHover: () => void; onLeave: () => void }) {
   return (
     <article
-      onMouseEnter={onActivate}
+      onMouseEnter={onHover}
+      onMouseLeave={onLeave}
       onFocus={onActivate}
       className={cn(
         "relative flex flex-col gap-20 py-30 md:flex-row md:items-center md:gap-60 lg:py-[30px] lg:pr-[clamp(30px,30px+(100vw-1024px)*85.67/876,115.67px)]",
@@ -89,6 +90,14 @@ function Row({ item, active, onActivate }: { item: NewsItem; active: boolean; on
 export default function News({ data }: { data: NewsData }) {
   // the last hovered row stays expanded; the first starts expanded
   const [active, setActive] = useState(0);
+  // hover intent: a row opens only once the pointer settles, so sweeping across the list doesn't open every row
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const hover = (i: number) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setActive(i), 120);
+  };
+  const leave = () => clearTimeout(timer.current);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
     <section className="section-bottom-spacing">
@@ -118,7 +127,7 @@ export default function News({ data }: { data: NewsData }) {
                   i > 0 && "max-lg:border-[#4C555C1A]",
                 )}
               >
-                <Row item={item} active={active === i} onActivate={() => setActive(i)} />
+                <Row item={item} active={active === i} onActivate={() => setActive(i)} onHover={() => hover(i)} onLeave={leave} />
               </div>
             ))}
           </div>
