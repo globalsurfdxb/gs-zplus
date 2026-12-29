@@ -9,6 +9,8 @@ type Variant = "primary" | "secondary" | "solid";
 type Props = {
   label: string;
   link?: string;
+  /** extra context for screen readers and crawlers, e.g. the article title */
+  srLabel?: string;
   /** primary: light bg · secondary: dark bg · solid: filled */
   variant?: Variant;
   onClick?: () => void;
@@ -33,7 +35,7 @@ const variants: Record<Variant, { button: string; icon: string }> = {
   },
 };
 
-export default function PrimaryButton({ label, link, variant = "primary", onClick, type = "button", className }: Props) {
+export default function PrimaryButton({ label, srLabel, link, variant = "primary", onClick, type = "button", className }: Props) {
   const v = variants[variant];
   const classes = cn(
     "group/btn inline-flex h-[clamp(44px,44px+(100vw-390px)*16/1510,60px)] w-fit items-center gap-20 rounded-full border px-30",
@@ -46,7 +48,10 @@ export default function PrimaryButton({ label, link, variant = "primary", onClic
 
   const content = (
     <>
-      <span>{label}</span>
+      <span>
+        {label}
+        {srLabel && <span className="sr-only">: {srLabel}</span>}
+      </span>
       <Image
         src="/assets/icons/arrow-primary-icon.svg"
         alt=""
