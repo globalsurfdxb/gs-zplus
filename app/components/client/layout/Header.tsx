@@ -92,7 +92,7 @@ export default function Header() {
               width={205}
               height={53}
               loading="eager"
-              className="h-auto w-[clamp(130px,130px+(100vw-390px)*75/1530,205px)]"
+              className="h-auto w-[clamp(130px,130px+(100vw-390px)*75/1530,205px)] xl:w-[clamp(158px,158px+(100vw-1280px)*47/640,205px)]"
             />
           </Link>
 
