@@ -103,7 +103,7 @@ export default function Footer() {
               aria-label="Back to top"
               className={cn(
                 liquidFill,
-                "flex h-[44px] w-[58.67px] shrink-0 cursor-pointer items-center justify-center self-end rounded-full border border-white/50 transition-colors before:bg-primary hover:border-primary lg:self-auto",
+                "flex h-[38px] w-[50.67px] shrink-0 md:h-[44px] md:w-[58.67px] cursor-pointer items-center justify-center self-end rounded-full border border-white/50 transition-colors before:bg-primary hover:border-primary lg:self-auto",
                 ease,
               )}
             >

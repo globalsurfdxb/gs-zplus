@@ -43,7 +43,7 @@ const variants: Record<Variant, { button: string; icon: string }> = {
 export default function PrimaryButton({ label, srLabel, link, variant = "primary", onClick, type = "button", className }: Props) {
   const v = variants[variant];
   const classes = cn(
-    "group/btn inline-flex h-[clamp(44px,44px+(100vw-390px)*16/1510,60px)] w-fit items-center gap-20 rounded-full border px-30",
+    "group/btn inline-flex h-[38px] md:h-[clamp(38px,38px+(100vw-768px)*22/1132,60px)] w-fit items-center gap-[10px] rounded-full border px-[18px] md:gap-20 md:px-30",
     "text-14 leading-[1.21428571] font-medium uppercase whitespace-nowrap",
     "transition-colors focus-visible:outline-2 focus-visible:outline-offset-4",
     liquidFill,
