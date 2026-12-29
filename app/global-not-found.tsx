@@ -8,7 +8,7 @@ import NotFoundContent from "./components/client/common/NotFoundContent";
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
