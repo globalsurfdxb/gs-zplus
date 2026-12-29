@@ -1,4 +1,4 @@
-import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, SectorsData } from "./types";
+import type { AboutData, CapitalData, CommitmentData, HeroData, InnovationData, SectorsData, SustainableData } from "./types";
 
 export const heroData: HeroData = {
   tagline: "Holding and Investment Company",
@@ -129,6 +129,26 @@ export const capitalData: CapitalData = {
       description: "Building new companies from the ground up where we see a gap in the market and the conviction to fill it.",
       image: "/assets/images/home/capital/cards/4.jpg",
       icon: "/assets/images/home/capital/icons/4.svg",
+    },
+  ],
+};
+
+export const sustainableData: SustainableData = {
+  tagline: "Sustainable Value",
+  title: "Bold ambition. Disciplined<br /> investment.",
+  subtitle: "A compelling future must be supported by<br /> a credible business.",
+  description:
+    "<p>We evaluate opportunities through the strength of their teams,<br /> the importance of the problems they solve, their competitive<br /> advantages, and their path to sustainable economics. Our<br /> approach combines long-term thinking with clear milestones,<br /> active ownership, and accountability.</p>",
+  pillars: [
+    {
+      icon: "/assets/images/home/sustainable/icons/1.svg",
+      label: "We build with purpose",
+      image: "/assets/images/home/sustainable/sustainable-bg.jpg",
+    },
+    {
+      icon: "/assets/images/home/sustainable/icons/2.svg",
+      label: "We invest with conviction",
+      image: "/assets/images/home/sustainable/sustainable-bg-2.jpg",
     },
   ],
 };

@@ -71,3 +71,15 @@ export type CapitalData = {
   title: string;
   cards: CapitalCard[];
 };
+
+export type SustainableData = {
+  tagline: string;
+  /** text or CMS HTML */
+  title: string;
+  /** text or CMS HTML */
+  subtitle: string;
+  /** CMS HTML */
+  description: string;
+  /** each pillar swaps in its own background image while active */
+  pillars: { icon: string; label: string; image: string }[];
+};
