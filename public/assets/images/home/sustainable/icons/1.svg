@@ -1,6 +1,7 @@
 <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>.w{transform-origin:23px 16px;animation:wave 1.8s cubic-bezier(0.45,0,0.55,1) infinite}@keyframes wave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-14deg) scaleX(0.8)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <path d="M1.46603 34.7552H11.1717L12.5376 32.6342C13.5792 31.0169 15.3712 30.0396 17.2948 30.0396H19.3439V32.5907H26.7948C28.3505 32.5907 29.5413 33.9755 29.3085 35.5135L27.9611 46.3684C27.773 47.6113 26.7046 48.5302 25.4474 48.5302H16.533C15.0707 48.5302 13.6948 47.8379 12.8234 46.6637L11.871 45.3803H1.46603V34.7552Z" stroke-miterlimit="10" stroke="#EEEEEE"/>
 <path d="M7.33017 34.7554V45.3806" stroke-miterlimit="10" stroke="#EEEEEE"/>
 <path d="M23 33L23 8" stroke-miterlimit="10" stroke-linecap="round" stroke="#EEEEEE"/>
-<path d="M23 10H41V22H23V10Z" stroke-miterlimit="10" stroke="#EEEEEE"/>
+<path d="M23 10H41V22H23V10Z" stroke-miterlimit="10" stroke="#EEEEEE" class="w"/>
 </svg>
