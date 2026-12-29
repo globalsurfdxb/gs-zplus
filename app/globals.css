@@ -10,6 +10,14 @@
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1440px;
   --breakpoint-3xl: 1601px;
+
+  /* progress bar fill; set the duration inline */
+  --animate-progress: progress 6s linear forwards;
+
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
 }
 
 @theme inline {
