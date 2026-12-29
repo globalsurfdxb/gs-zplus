@@ -153,21 +153,21 @@ export default function Header() {
           </div>
         </div>
 
-        {/* mobile menu drops from under the bar */}
+        {/* mobile menu: full-screen sheet that drops from under the bar */}
         <div className="pointer-events-none absolute inset-x-0 top-full xl:hidden">
-          <div className="container">
-            <nav
-              id="mobile-nav"
-              aria-label="Mobile"
-              data-open={menuOpen}
-              className={cn(
-                "group/menu invisible mt-2 max-h-[calc(100svh-var(--header-h)-16px)] overflow-y-auto overscroll-contain rounded-[10px] bg-white shadow-[0_20px_60px_rgba(0,0,0,0.15)]",
-                "[clip-path:inset(0_0_100%_0_round_10px)] transition-[clip-path,visibility] duration-700",
-                ease,
-                "data-[open=true]:pointer-events-auto data-[open=true]:visible data-[open=true]:[clip-path:inset(0_0_0_0_round_10px)]",
-              )}
-            >
-              <ul className="px-[clamp(20px,5vw,32px)] pt-[clamp(10px,2vw,18px)]">
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile"
+            data-open={menuOpen}
+            className={cn(
+              "group/menu invisible flex h-[calc(100svh-var(--header-h))] flex-col overflow-y-auto overscroll-contain border-t border-black/5 bg-white",
+              "[clip-path:inset(0_0_100%_0)] transition-[clip-path,visibility] duration-700",
+              ease,
+              "data-[open=true]:pointer-events-auto data-[open=true]:visible data-[open=true]:[clip-path:inset(0)]",
+            )}
+          >
+            <div className="container flex flex-1 flex-col pb-[16px]">
+              <ul className="mb-30 pt-[clamp(10px,2vw,18px)]">
                 {data.nav.map((item, i) => (
                   <li
                     key={item.label}
@@ -211,7 +211,7 @@ export default function Header() {
                 ))}
               </ul>
 
-              <div className="m-[6px] mt-[clamp(10px,2vw,16px)] flex translate-y-[16px] flex-wrap items-center justify-between gap-x-20 gap-y-[12px] rounded-[8px] bg-cream-background p-[clamp(14px,3.6vw,22px)] opacity-0 transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100 group-data-[open=true]/menu:duration-700 group-data-[open=true]/menu:delay-[550ms]">
+              <div className="mt-auto flex translate-y-[16px] flex-wrap items-center justify-between gap-x-20 gap-y-[12px] rounded-[8px] bg-cream-background p-[clamp(14px,3.6vw,22px)] opacity-0 transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100 group-data-[open=true]/menu:duration-700 group-data-[open=true]/menu:delay-[550ms]">
                 <div className="grid gap-[2px] text-16 tracking-[-0.02em]">
                   <a href={`tel:${footerData.phone.replace(/\s/g, "")}`} tabIndex={menuOpen ? 0 : -1} className="font-medium text-secondary transition-colors duration-300 hover:text-primary">
                     {footerData.phone}
@@ -224,8 +224,8 @@ export default function Header() {
                   <PrimaryButton label={data.cta.label} link={data.cta.link} variant="solid" />
                 </div>
               </div>
-            </nav>
-          </div>
+            </div>
+          </nav>
         </div>
       </header>
     </>
