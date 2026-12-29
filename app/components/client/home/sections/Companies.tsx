@@ -30,7 +30,7 @@ function Card({ company }: { company: Company }) {
       <div className="rounded-[5px] bg-cream-background px-30 pt-30 pb-40 3xl:px-[35px] 3xl:pt-[35px] 3xl:pb-[44px]">
         <p className="text-18 leading-none font-medium uppercase text-[#5C5C5C]">{company.category}</p>
         <h3 className="mt-30 text-32 leading-none tracking-[-0.06em] text-secondary">{company.name}</h3>
-        <PrimaryButton label="Read More" link={company.link} className="mt-40" />
+        <PrimaryButton label="Read More" srLabel={company.name} link={company.link} className="mt-40" />
       </div>
     </article>
   );

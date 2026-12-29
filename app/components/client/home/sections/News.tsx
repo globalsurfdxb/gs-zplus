@@ -70,7 +70,7 @@ function Row({ item, active, onActivate }: { item: NewsItem; active: boolean; on
             </div>
           )}
         </div>
-        <PrimaryButton label="Read More" link={item.link} className="shrink-0" />
+        <PrimaryButton label="Read More" srLabel={item.title} link={item.link} className="shrink-0" />
       </div>
     </article>
   );
