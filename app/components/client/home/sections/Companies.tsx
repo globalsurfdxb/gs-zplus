@@ -70,7 +70,7 @@ export default function Companies({ data }: { data: CompaniesData }) {
               setSwiper(s);
               updateEdges(s);
             }}
-            onSlideChange={updateEdges}
+            onProgress={updateEdges}
             onResize={updateEdges}
             onBreakpoint={updateEdges}
           >
