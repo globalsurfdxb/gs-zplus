@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
 import { cn } from "@/lib/utils";
 import Tagline from "../../common/Tagline";
 import SectionTitle from "../../common/SectionTitle";
 import PrimaryButton from "../../common/PrimaryButton";
+import SliderButton from "../../common/SliderButton";
 import type { NewsData, NewsItem } from "../types";
 
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -107,6 +109,11 @@ export default function News({ data }: { data: NewsData }) {
     timer.current = setTimeout(() => setActive(i), 120);
   };
   const leave = () => clearTimeout(timer.current);
+
+  // slider (below 1280) and its arrows
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  const updateEdges = (s: SwiperType) => setEdges({ start: s.isBeginning, end: s.isEnd });
   useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
@@ -118,31 +125,44 @@ export default function News({ data }: { data: NewsData }) {
           <Tagline text={data.tagline} />
           <div className="mt-40 flex flex-wrap items-center justify-between gap-x-30 gap-y-20 lg:mt-60">
             <SectionTitle title={data.title} className="text-secondary" />
-            <div data-rv="up" className="[--d:2]">
+            {/* below 1280: arrows at the left end, All Updates at the right; from 1280 only the button, beside the title */}
+            <div data-rv="up" className="flex w-full items-center justify-between gap-[10px] [--d:2] xl:w-auto">
+              <div className="flex gap-[10px] xl:hidden">
+                <SliderButton direction="prev" onClick={() => swiper?.slidePrev()} disabled={edges.start} />
+                <SliderButton direction="next" onClick={() => swiper?.slideNext()} disabled={edges.end} />
+              </div>
               <PrimaryButton label={data.button.label} link={data.button.link} />
             </div>
           </div>
 
-          {/* below 1024: a swiper of cards */}
-          <div data-rv-group className="mt-40 lg:hidden">
+          {/* below 1280: a swiper of cards */}
+          <div data-rv-group className="mt-40 xl:hidden">
             <Swiper
+              onSwiper={(s) => {
+                setSwiper(s);
+                updateEdges(s);
+              }}
+              onProgress={updateEdges}
+              onResize={updateEdges}
+              onBreakpoint={updateEdges}
               className="!overflow-visible"
               spaceBetween={12}
               slidesPerView={1.15}
               breakpoints={{
                 640: { slidesPerView: 1.6, spaceBetween: 14 },
                 768: { slidesPerView: 2.2, spaceBetween: 16 },
+                1024: { slidesPerView: 2.6, spaceBetween: 18 },
               }}
             >
               {data.items.map((item, i) => (
                 <SwiperSlide
                   key={item.title}
                   // widths before Swiper loads, matching its gaps
-                  className="w-[calc((100%-1.8px)/1.15)] sm:w-[calc((100%-8.4px)/1.6)] md:w-[calc((100%-19.2px)/2.2)]"
+                  className="w-[calc((100%-1.8px)/1.15)] sm:w-[calc((100%-8.4px)/1.6)] md:w-[calc((100%-19.2px)/2.2)] lg:w-[calc((100%-28.8px)/2.6)]"
                 >
                   <article data-rv-item="card" style={{ "--i": i } as CSSProperties} className="flex flex-col items-start">
                     <div className="relative aspect-[292/168] w-full overflow-hidden rounded-[5px]">
-                      <Image src={item.image} alt="" fill sizes="(min-width: 768px) 45vw, 85vw" className="object-cover" />
+                      <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 38vw, (min-width: 768px) 45vw, 85vw" className="object-cover" />
                     </div>
                     <p className="mt-20 flex gap-[12px] text-14 leading-none font-medium uppercase text-[#7F858A]">
                       <time dateTime={item.date}>[{formatDate(item.date)}]</time>
@@ -157,8 +177,8 @@ export default function News({ data }: { data: NewsData }) {
             </Swiper>
           </div>
 
-          {/* 1024+: rows that open on hover */}
-          <div data-rv-group className="mt-50 hidden lg:block">
+          {/* 1280+: rows that open on hover */}
+          <div data-rv-group className="mt-50 hidden xl:block">
             {data.items.map((item, i) => (
               <div
                 key={item.title}
