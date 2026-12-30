@@ -16,7 +16,7 @@ export default function Commitment({ data }: { data: CommitmentData }) {
         <Tagline text={data.tagline} variant="white" />
         <div className="flex flex-col gap-40 lg:flex-row lg:justify-between lg:gap-50">
           <SectionTitle title={data.title} />
-          <div className="flex flex-col gap-20 lg:w-1/2 3xl:w-[42%] lg:mt-[clamp(8px,8px+(100vw-390px)*5/1530,13px)]">
+          <div className="flex flex-col gap-20 lg:w-1/2 3xl:w-[42%] lg:mt-[clamp(8px,8px+(100vw-390px)*5/1530,13px)] min-[1900px]:mt-[13px] min-[1900px]:-mr-[25px]">
             <p data-rv="up" className="text-subtitle [--d:1] max-2xl:[&_br]:hidden" dangerouslySetInnerHTML={{ __html: data.subtitle }} />
             <div
               data-rv="up"

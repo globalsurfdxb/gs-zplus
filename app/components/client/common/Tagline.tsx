@@ -23,7 +23,8 @@ export default function Tagline({ text, variant = "primary", as: Tag = "p", clas
       data-inview={inView || undefined}
       className={cn(
         "flex items-center gap-[clamp(12px,12px+(100vw-390px)*7.25/1530,19.25px)] text-20 leading-[1.2] font-medium uppercase",
-        variant === "white" ? "text-white" : "text-secondary",
+        // tagline text is only ever white or #4C555C
+        variant === "white" ? "text-white" : "text-[#4C555C]",
         className,
       )}
     >
