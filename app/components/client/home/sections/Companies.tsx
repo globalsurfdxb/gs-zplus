@@ -57,7 +57,8 @@ export default function Companies({ data }: { data: CompaniesData }) {
 
         <div data-rv-group className="mt-50">
           <Swiper
-            className="!overflow-visible"
+            // the next card peeks in below 1280; from 1280 the three cards end at the container edge
+            className="!overflow-visible xl:!overflow-hidden"
             spaceBetween={16}
             slidesPerView={1.2}
             breakpoints={{
